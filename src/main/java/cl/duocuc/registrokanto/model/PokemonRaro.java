@@ -4,8 +4,8 @@ public class PokemonRaro extends Pokemon {
     private String zonaEspecial;
     private Boolean esAmistoso;
 
-    public PokemonRaro(String nPokedex, String nombre, String tipo, String mote, String zonaEspecial, Boolean esAmistoso) {
-        super(nPokedex, nombre, tipo, mote);
+    public PokemonRaro(String nPokedex, String nombre, String tipo, String zonaEspecial, Boolean esAmistoso) {
+        super(nPokedex, nombre, tipo);
         this.zonaEspecial = zonaEspecial;
         this.esAmistoso = esAmistoso;
     }

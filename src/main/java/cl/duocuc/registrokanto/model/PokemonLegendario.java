@@ -4,8 +4,8 @@ public class PokemonLegendario extends Pokemon{
     private String nivelLegendario;
     private String origen;
 
-    public PokemonLegendario(String nPokedex, String nombre, String tipo, String mote, String nivelLegendario, String origen) {
-        super(nPokedex, nombre, tipo, mote);
+    public PokemonLegendario(String nPokedex, String nombre, String tipo, String nivelLegendario, String origen) {
+        super(nPokedex, nombre, tipo);
         this.nivelLegendario = nivelLegendario;
         this.origen = origen;
     }
