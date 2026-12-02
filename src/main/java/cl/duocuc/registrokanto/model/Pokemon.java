@@ -40,5 +40,12 @@ public abstract class Pokemon {
         this.tipo = tipo;
     }
 
-
+    @Override
+    public String toString() {
+        return "Pokemon{" +
+                "nPokedex='" + nPokedex + '\'' +
+                ", nombre='" + nombre + '\'' +
+                ", tipo='" + tipo + '\'' +
+                '}';
+    }
 }

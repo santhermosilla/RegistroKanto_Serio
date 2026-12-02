@@ -38,4 +38,5 @@ public class PokemonComun extends Pokemon implements PorcentajeAparicion {
         }
         return probabilidad;
     }
+
 }
