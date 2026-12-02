@@ -1,6 +1,6 @@
 package cl.duocuc.registrokanto.model;
 
-public class PokemonRaro extends Pokemon {
+public class PokemonRaro extends Pokemon implements PorcentajeAparicion {
     private String zonaEspecial;
     private Boolean esAmistoso;
 
@@ -25,4 +25,20 @@ public class PokemonRaro extends Pokemon {
     public void setEsAmistoso(Boolean esAmistoso) {
         this.esAmistoso = esAmistoso;
     }
+
+    @Override
+    public double calcularProbabilidadAparicion() {
+        double probabilidad = BASE_RARO;
+        if (zonaEspecial.equals("SAFARI")) {
+            probabilidad -= 5.0;
+
+
+        }
+        if (!esAmistoso) {
+            probabilidad -= DESC_NO_AMISTOSO;
+        }
+        return probabilidad;
+
+    }
+
 }
