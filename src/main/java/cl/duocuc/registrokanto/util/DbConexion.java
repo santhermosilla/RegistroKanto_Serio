@@ -1,4 +1,4 @@
-package cl.duocuc.registrokanto.service;
+package cl.duocuc.registrokanto.util;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
