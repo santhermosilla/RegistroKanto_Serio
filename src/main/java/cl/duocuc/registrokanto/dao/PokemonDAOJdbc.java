@@ -4,7 +4,7 @@ import cl.duocuc.registrokanto.model.Pokemon;
 import cl.duocuc.registrokanto.model.PokemonComun;
 import cl.duocuc.registrokanto.model.PokemonLegendario;
 import cl.duocuc.registrokanto.model.PokemonRaro;
-import cl.duocuc.registrokanto.service.DbConexion;
+import cl.duocuc.registrokanto.util.DbConexion;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

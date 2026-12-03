@@ -30,9 +30,7 @@ public class PokemonRaro extends Pokemon implements PorcentajeAparicion {
     public double calcularProbabilidadAparicion() {
         double probabilidad = BASE_RARO;
         if (zonaEspecial.equals("SAFARI")) {
-            probabilidad -= 5.0;
-
-
+            probabilidad -= DESC_ZONA_DIFICIL;
         }
         if (!esAmistoso) {
             probabilidad -= DESC_NO_AMISTOSO;

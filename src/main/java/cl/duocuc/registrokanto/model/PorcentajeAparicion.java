@@ -2,8 +2,8 @@ package cl.duocuc.registrokanto.model;
 
 public interface PorcentajeAparicion {
     // Bases por rareza
-    double BASE_COMUN = 60.0;
-    double BASE_RARO = 40.0;
+    double BASE_COMUN = 55.0;
+    double BASE_RARO = 35.0;
     double BASE_LEGENDARIO = 10.0;
 
     // Descuentos

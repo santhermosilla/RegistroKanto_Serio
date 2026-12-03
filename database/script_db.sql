@@ -68,6 +68,19 @@ CREATE TABLE ball (
     precio_ball INT(6) NOT NULL
 );
 
+CREATE TABLE detalle_entrenador (
+    id_entrenador INT(2) NOT NULL,
+    npokedex VARCHAR(5) NOT NULL,
+    estado_pokemon VARCHAR(25) CHECK (estado_pokemon IN ('AVISTADO','CAPTURADO','REGISTRADO')),
+    CONSTRAINT detalle_entrenador_pk PRIMARY KEY (id_entrenador, npokedex)
+);
+
+ALTER TABLE detalle_entrenador ADD CONSTRAINT detalle_entrenador_entrenador_fk
+    FOREIGN KEY (id_entrenador) REFERENCES entrenador(id_entrenador);
+
+ALTER TABLE detalle_entrenador ADD CONSTRAINT detalle_entrenador_pokemon_fk
+    FOREIGN KEY (npokedex) REFERENCES pokemon(npokedex);
+
 -- INSERCION DE TIPOS ENTRENADOR
 INSERT INTO tipo_entrenador (id_tipo, nombre_tipo) VALUES
 (1, 'ERRANTE'),

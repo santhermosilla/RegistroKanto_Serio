@@ -1,11 +1,14 @@
 package cl.duocuc.registrokanto.model;
 
+import java.util.List;
+
 public class Entrenador {
     private int id;
     private String nombre;
     private String pueblo;
     private String tipo;
     private int cantAtrapados;
+    private List<Pokemon> pokemonEntrenador;
 
     public Entrenador() {
     }
@@ -51,5 +54,20 @@ public class Entrenador {
         this.tipo = tipo;
     }
 
+    public int getCantAtrapados() {
+        return cantAtrapados;
+    }
+
+    public void setCantAtrapados(int cantAtrapados) {
+        this.cantAtrapados = cantAtrapados;
+    }
+
+    public List<Pokemon> getPokemonEntrenador() {
+        return pokemonEntrenador;
+    }
+
+    public void setPokemonEntrenador(List<Pokemon> pokemonEntrenador) {
+        this.pokemonEntrenador = pokemonEntrenador;
+    }
 
 }
