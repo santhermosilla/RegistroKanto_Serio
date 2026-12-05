@@ -1,11 +1,11 @@
 package cl.duocuc.registrokanto.model;
 
-public class Balls {
+public class Ball {
     private int id;
     private String nombre_ball;
     private double precio_ball;
 
-    public Balls(int id, String nombre_ball, double precio_ball) {
+    public Ball(int id, String nombre_ball, double precio_ball) {
         this.id = id;
         this.nombre_ball = nombre_ball;
         this.precio_ball = precio_ball;

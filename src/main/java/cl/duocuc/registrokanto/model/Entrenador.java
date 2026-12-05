@@ -1,5 +1,6 @@
 package cl.duocuc.registrokanto.model;
 
+import java.util.HashMap;
 import java.util.List;
 
 public class Entrenador {
@@ -8,18 +9,25 @@ public class Entrenador {
     private String pueblo;
     private String tipo;
     private int cantAtrapados;
-    private List<Pokemon> pokemonEntrenador;
+    private HashMap<Pokemon, String> equipo;
+    private int cantPokeBalls;
+    private int cantSuperBalls;
+    private int saldo_entrenador;
 
     public Entrenador() {
     }
 
-    public Entrenador(int id, String nombre, String pueblo, String tipo,int cantAtrapados) {
+    public Entrenador(int id, String nombre, String pueblo, String tipo,
+                      int cantAtrapados, int cantPokeBalls,
+                      int cantSuperBalls, int saldo_entrenador) {
         this.id = id;
         this.nombre = nombre;
         this.pueblo = pueblo;
         this.tipo = tipo;
-        this.cantAtrapados=cantAtrapados;
-
+        this.cantAtrapados = cantAtrapados;
+        this.cantPokeBalls = cantPokeBalls;
+        this.cantSuperBalls = cantSuperBalls;
+        this.saldo_entrenador = saldo_entrenador;
     }
 
     public int getId() {
@@ -62,12 +70,35 @@ public class Entrenador {
         this.cantAtrapados = cantAtrapados;
     }
 
-    public List<Pokemon> getPokemonEntrenador() {
-        return pokemonEntrenador;
+    public HashMap<Pokemon, String> getEquipo() {
+        return equipo;
     }
 
-    public void setPokemonEntrenador(List<Pokemon> pokemonEntrenador) {
-        this.pokemonEntrenador = pokemonEntrenador;
+    public void setEquipo(HashMap<Pokemon, String> equipo) {
+        this.equipo = equipo;
     }
 
+    public int getCantPokeBalls() {
+        return cantPokeBalls;
+    }
+
+    public void setCantPokeBalls(int cantPokeBalls) {
+        this.cantPokeBalls = cantPokeBalls;
+    }
+
+    public int getCantSuperBalls() {
+        return cantSuperBalls;
+    }
+
+    public void setCantSuperBalls(int cantSuperBalls) {
+        this.cantSuperBalls = cantSuperBalls;
+    }
+
+    public int getSaldo_entrenador() {
+        return saldo_entrenador;
+    }
+
+    public void setSaldo_entrenador(int saldo_entrenador) {
+        this.saldo_entrenador = saldo_entrenador;
+    }
 }

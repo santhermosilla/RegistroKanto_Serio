@@ -54,9 +54,10 @@ CREATE TABLE entrenador (
     id_tipo INT(1) NOT NULL,
     nombre_entrenador VARCHAR(50) NOT NULL,
     pueblo_entrenador VARCHAR(50) NOT NULL,
-    cantidad_pokeballs INT(6) NOT NULL,
-    cantidad_superballs INT(6) NOT NULL,
-    saldo_entrenador INT(10) NOT NULL
+    cant_pokeballs INT(6) NOT NULL,
+    cant_superballs INT(6) NOT NULL,
+    saldo_entrenador INT(10) NOT NULL,
+    cant_atrapados INT(4) NOT NULL
 );
 
 ALTER TABLE entrenador ADD CONSTRAINT entrenador_tipo_fk
@@ -68,17 +69,17 @@ CREATE TABLE ball (
     precio_ball INT(6) NOT NULL
 );
 
-CREATE TABLE detalle_entrenador (
+CREATE TABLE equipo (
     id_entrenador INT(2) NOT NULL,
     npokedex VARCHAR(5) NOT NULL,
     estado_pokemon VARCHAR(25) CHECK (estado_pokemon IN ('AVISTADO','CAPTURADO','REGISTRADO')),
-    CONSTRAINT detalle_entrenador_pk PRIMARY KEY (id_entrenador, npokedex)
+    CONSTRAINT equipo_pk PRIMARY KEY (id_entrenador, npokedex)
 );
 
-ALTER TABLE detalle_entrenador ADD CONSTRAINT detalle_entrenador_entrenador_fk
+ALTER TABLE equipo ADD CONSTRAINT equipo_entrenador_fk
     FOREIGN KEY (id_entrenador) REFERENCES entrenador(id_entrenador);
 
-ALTER TABLE detalle_entrenador ADD CONSTRAINT detalle_entrenador_pokemon_fk
+ALTER TABLE equipo ADD CONSTRAINT equipo_pokemon_fk
     FOREIGN KEY (npokedex) REFERENCES pokemon(npokedex);
 
 -- INSERCION DE TIPOS ENTRENADOR
@@ -246,9 +247,7 @@ INSERT INTO pokemon (npokedex, nombre_pokemon, tipo_pokemon) VALUES
 ('150','Mewtwo','Psíquico'),
 ('151','Mew','Psíquico');
 
--- =========================
 -- TABLA COMUN
--- =========================
 INSERT INTO comun (npokedex, horaActividad, rutaAparicion) VALUES
 ('010','DIA',2),
 ('011','DIA',2),
@@ -345,9 +344,7 @@ INSERT INTO comun (npokedex, horaActividad, rutaAparicion) VALUES
 ('121','TARDE',19),
 ('129','DIA',6);
 
--- =========================
 -- TABLA RARO
--- =========================
 INSERT INTO raro (npokedex, zonaEspecial, esAmistoso) VALUES
 ('001','SAFARI',1),
 ('002','SAFARI',1),
@@ -402,9 +399,7 @@ INSERT INTO raro (npokedex, zonaEspecial, esAmistoso) VALUES
 ('148','SAFARI',1),
 ('149','SAFARI',1);
 
--- =========================
 -- TABLA LEGENDARIO
--- =========================
 INSERT INTO legendario (npokedex, nivelLegendario, origen) VALUES
 ('144','LEGENDARIO','NATURAL'),
 ('145','LEGENDARIO','NATURAL'),
