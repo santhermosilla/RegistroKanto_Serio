@@ -6,7 +6,7 @@ import java.util.List;
 public class Entrenador {
     private int id;
     private String nombre;
-    private String pueblo;
+
     private String tipo;
     private int cantAtrapados;
     private HashMap<Pokemon, String> equipo;
@@ -22,7 +22,7 @@ public class Entrenador {
                       int cantSuperBalls, int saldo_entrenador) {
         this.id = id;
         this.nombre = nombre;
-        this.pueblo = pueblo;
+
         this.tipo = tipo;
         this.cantAtrapados = cantAtrapados;
         this.cantPokeBalls = cantPokeBalls;
@@ -46,13 +46,8 @@ public class Entrenador {
         this.nombre = nombre;
     }
 
-    public String getPueblo() {
-        return pueblo;
-    }
 
-    public void setPueblo(String pueblo) {
-        this.pueblo = pueblo;
-    }
+
 
     public String getTipo() {
         return tipo;
