@@ -16,7 +16,7 @@ public class AppNavigator {
     public static void cambiarVista(String fxml, String titulo){
         try {
             String ruta = "/cl/duocuc/registrokanto/view/" + fxml;
-            FXMLLoader fxmlLoader = FXMLLoader.load(AppNavigator.class.getResource(ruta));
+            FXMLLoader fxmlLoader = new FXMLLoader(AppNavigator.class.getResource(ruta));
             Parent root = fxmlLoader.load();
 
             mainStage.setTitle(titulo);

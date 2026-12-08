@@ -1,11 +1,10 @@
 module cl.duocuc.registrokanto {
     requires javafx.controls;
     requires javafx.fxml;
-    requires java.sql;
     requires mysql.connector.j;
-    requires java.desktop;
+    requires java.sql;
 
-
-    opens cl.duocuc.registrokanto to javafx.fxml;
-    exports cl.duocuc.registrokanto;
+    opens cl.duocuc.registrokanto.controller to javafx.fxml;
+    opens cl.duocuc.registrokanto.app to javafx.fxml;
+    exports cl.duocuc.registrokanto.app;
 }
