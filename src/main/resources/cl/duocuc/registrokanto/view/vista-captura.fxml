@@ -10,7 +10,7 @@
    <right>
       <Pane prefHeight="400.0" prefWidth="321.0" BorderPane.alignment="CENTER">
          <children>
-            <Label layoutX="76.0" layoutY="14.0" text="Información sobre saldo y balls" />
+            <Label fx:id="lblInfo" layoutX="76.0" layoutY="14.0" text="Información sobre saldo y balls" />
             <Button layoutX="203.0" layoutY="325.0" mnemonicParsing="false" onAction="#atrapar" text="Atrapar" />
             <Button layoutX="222.0" layoutY="364.0" mnemonicParsing="false" onAction="#huir" text="Huir" />
             <Button layoutX="85.0" layoutY="64.0" mnemonicParsing="false" onAction="#comprarPoke" text="PokeBall" />

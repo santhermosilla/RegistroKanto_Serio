@@ -16,7 +16,7 @@ public class EquipoDAOJdbc {
     //de cada pokemon en otro como parte del model (supongo).
 
     //Para este método de listar, se utiliza un select en el que se recupera el equipo según el id del entrenador
-    private static final String SQLLISTAR = "SELECT npokedex, estado_pokemon FROM" +
+    private static final String SQLLISTAR = "SELECT npokedex, estado_pokemon FROM " +
             "equipo WHERE id_entrenador = ?";
     private static final String SQLINSERTAR = "INSERT INTO equipo (id_entrenador, npokedex,estado_pokemon)" +
             " VALUES (?,?,?)";
@@ -24,14 +24,14 @@ public class EquipoDAOJdbc {
     private static final String SQLELIMINAR = "DELETE FROM equipo WHERE id_entrenador = ? AND npokedex = ?";
 
 
-    public HashMap<Number, String> obtenerEquipo(int id) {
-        HashMap<Number, String> equipo = new HashMap<>();
+    public HashMap<String, String> obtenerEquipo(int id) {
+        HashMap<String, String> equipo = new HashMap<>();
         try (Connection cn = DbConexion.getConexion();
              PreparedStatement ps = cn.prepareStatement(SQLLISTAR);) {
             ps.setInt(1, id);
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    equipo.put(rs.getInt("npokedex"), rs.getString("estado_pokemon"));
+                    equipo.put(rs.getString("npokedex"), rs.getString("estado_pokemon"));
                 }
                 return equipo;
             } catch (SQLException e) {
@@ -42,34 +42,35 @@ public class EquipoDAOJdbc {
         }
     }
 
-    public void insertarPokeEquipo(int entrenador, int pokemon, String estado){
+    public void insertarPokeEquipo(int entrenador, String pokemon, String estado){
         try(Connection cn = DbConexion.getConexion();
             PreparedStatement ps = cn.prepareStatement(SQLINSERTAR)){
             ps.setInt(1,entrenador);
-            ps.setInt(2,pokemon);
-            ps.setString(1,estado);
+            ps.setString(2,pokemon);
+            ps.setString(3,estado);
             ps.executeUpdate();
         } catch (SQLException e){
             throw new PersistenciaException("Error al ingresar pokemon al equipo", e);
         }
     }
 
-    public void actualizarPokeEquipo(int entrenador, int pokemon){
+    public void actualizarPokeEquipo(String estado, int entrenador, String pokemon){
         try(Connection cn = DbConexion.getConexion();
             PreparedStatement ps = cn.prepareStatement(SQLACTUALIZAR)){
-            ps.setInt(1,entrenador);
-            ps.setInt(2,pokemon);
+            ps.setString(1, estado);
+            ps.setInt(2,entrenador);
+            ps.setString(3,pokemon);
             ps.executeUpdate();
         } catch (SQLException e){
             throw new PersistenciaException("Error al actualizar pokemon" ,e);
         }
     }
 
-    public void eliminarPokeEquipo(int entrenador, int pokemon){
+    public void eliminarPokeEquipo(int entrenador, String pokemon){
         try(Connection cn = DbConexion.getConexion();
             PreparedStatement ps = cn.prepareStatement(SQLELIMINAR)){
             ps.setInt(1,entrenador);
-            ps.setInt(2,pokemon);
+            ps.setString(2,pokemon);
             ps.executeUpdate();
         } catch (SQLException e) {
             throw new PersistenciaException("Error al eliminar pokemon" ,e);

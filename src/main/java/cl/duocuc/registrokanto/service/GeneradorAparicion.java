@@ -1,10 +1,6 @@
 package cl.duocuc.registrokanto.service;
 
-import cl.duocuc.registrokanto.model.Pokemon;
-import cl.duocuc.registrokanto.model.PokemonComun;
-import cl.duocuc.registrokanto.model.PokemonLegendario;
-import cl.duocuc.registrokanto.model.PokemonRaro;
-import cl.duocuc.registrokanto.model.PorcentajeAparicion;
+import cl.duocuc.registrokanto.model.*;
 
 import java.util.ArrayList;
 import java.util.List;
