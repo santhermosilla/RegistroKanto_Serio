@@ -27,7 +27,6 @@ public class CapturaController {
     private final EntrenadorDAOJdbc entrenadorDAO = new EntrenadorDAOJdbc();
 
     private final Random random = new Random();
-    List<Ball> balls;
     Ball pokeBall;
     Ball superBall;
     List<Pokemon> pokemonList;
@@ -35,6 +34,7 @@ public class CapturaController {
     private GeneradorAparicion generadorAparicion;
     private Pokemon pokemonActual;
     private boolean capturando = false;
+    private HashMap<String, String> equipo = new HashMap<>();
 
     @FXML
     private Label lblInfo;
@@ -96,7 +96,13 @@ public class CapturaController {
     @FXML
     public void huir(){
         try {
-            AppNavigator.cambiarVista("vista-principal.fxml", "Principal");
+            String nPokedex = pokemonActual.getNPokedex();
+            if (equipo.containsKey(nPokedex)){
+                AppNavigator.cambiarVista("vista-principal.fxml", "Principal");
+            } else {
+                equipoDAO.insertarPokeEquipo(entrenadorActual.getId(), pokemonActual.getNPokedex(), "AVISTADO");
+                AppNavigator.cambiarVista("vista-principal.fxml", "Principal");
+            }
         } catch (Exception e) {
             lblEstado.setText("Error al volver a la vista principal");
         }
@@ -139,9 +145,9 @@ public class CapturaController {
     @FXML
     private void initialize(){
         try{
-            balls = ballsDAO.listarBalls();
+            pokeBall = ballsDAO.conseguirBall(1);
+            superBall = ballsDAO.conseguirBall(2);
             pokemonList = pokemonDAO.obtenerPokemon();
-
         } catch (PersistenciaException e){lblEstado.setText("Error al conseguir datos"); return;}
         entrenadorActual = Sesion.getEntrenadorActual();
         if (entrenadorActual == null){return;}
@@ -166,7 +172,7 @@ public class CapturaController {
 
     private void actualizarGenerador(){
         try {
-            HashMap<String, String> equipo = equipoDAO.obtenerEquipo(entrenadorActual.getId());
+            this.equipo = equipoDAO.obtenerEquipo(entrenadorActual.getId());
             List<Pokemon> disponibles = new ArrayList<>();
 
             for (Pokemon p : pokemonList) {
@@ -193,25 +199,32 @@ public class CapturaController {
 
     private void realizarCaptura(Ball ball){
         capturando = false;
+        String nPokedex = pokemonActual.getNPokedex();
         double probabilidad;
             probabilidad = (random.nextDouble() * 100);
 
             if (probabilidad <= ball.getProbabilidadCaptura()){
                 try {
-                    equipoDAO.insertarPokeEquipo(
-                            entrenadorActual.getId(),
-                            pokemonActual.getNPokedex(),
-                            "CAPTURADO");
+                    if (equipo.containsKey(nPokedex) && equipo.get(nPokedex).equalsIgnoreCase("AVISTADO")){
+                        equipoDAO.actualizarPokeEquipo("CAPTURADO", entrenadorActual.getId(), pokemonActual.getNPokedex());
+                    } else {
+                        equipoDAO.insertarPokeEquipo(
+                                entrenadorActual.getId(),
+                                pokemonActual.getNPokedex(),
+                                "CAPTURADO");
+                    }
+
                     entrenadorActual.setCantAtrapados(entrenadorActual.getCantAtrapados() + 1);
                     entrenadorDAO.actualizarEntrenador(entrenadorActual);
                     Alert atrapado = new Alert(Alert.AlertType.INFORMATION);
                     atrapado.setTitle("Atrapaste a " + pokemonActual.getNombre());
                     atrapado.setHeaderText(null);
                     atrapado.setContentText("Felicidades!, has atrapado a tu pokemon número " + entrenadorActual.getCantAtrapados() );
-                    atrapado.setOnHidden(ev -> huir());
+                    atrapado.setOnHidden(ev -> volverPrincipal());
                     atrapado.show();
                 } catch (PersistenciaException e){
                     lblEstado.setText("Error al procesar pokemon " + e.getMessage());
+                    actualizarInfo();
                 }
             } else {
                 lblEstado.setText("No lo lograste atrapar!");
@@ -224,4 +237,11 @@ public class CapturaController {
             }
     }
 
+    private void volverPrincipal(){
+        try {
+            AppNavigator.cambiarVista("vista-principal.fxml", "Principal");
+        } catch (Exception e){
+            lblEstado.setText("Error al cambiar de vista");
+        }
+    }
 }

@@ -17,7 +17,8 @@ public class BallsDAOJdbc {
     //Sentencia para listar tipos de balls.
     private static final String SQLLISTAR = "SELECT id_ball, nombre_ball, precio_ball, probabilidad_captura " +
             "FROM ball ORDER BY id_ball";
-
+    private static final String SQLBUSCAR = "SELECT id_ball, nombre_ball, precio_ball, probabilidad_captura " +
+            "FROM ball WHERE id_ball = ?";
     //Método para recuperar lista de balls
     public List<Ball> listarBalls() {
         List<Ball> lista = new ArrayList<>();
@@ -36,6 +37,23 @@ public class BallsDAOJdbc {
             return lista;
         } catch (SQLException e) {
             throw new PersistenciaException("Error al cargar balls", e);
+        }
+    }
+    public Ball conseguirBall(int id){
+        try (Connection cn = DbConexion.getConexion();
+            PreparedStatement ps = cn.prepareStatement(SQLBUSCAR)){
+            ps.setInt(1, id);
+            try (ResultSet rs = ps.executeQuery()){
+                return new Ball(
+                        rs.getInt("id_ball"),
+                        rs.getString("nombre_ball"),
+                        rs.getInt("precio_ball"),
+                        rs.getInt("probabilidad_captura")
+                );
+
+            }
+        } catch (SQLException e){
+            throw new PersistenciaException("Error al cargar ball", e);
         }
     }
 }
