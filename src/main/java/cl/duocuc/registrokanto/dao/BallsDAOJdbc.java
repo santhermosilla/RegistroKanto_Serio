@@ -44,13 +44,15 @@ public class BallsDAOJdbc {
             PreparedStatement ps = cn.prepareStatement(SQLBUSCAR)){
             ps.setInt(1, id);
             try (ResultSet rs = ps.executeQuery()){
-                return new Ball(
-                        rs.getInt("id_ball"),
-                        rs.getString("nombre_ball"),
-                        rs.getInt("precio_ball"),
-                        rs.getInt("probabilidad_captura")
-                );
-
+                if (rs.next()) {
+                    return new Ball(
+                            rs.getInt("id_ball"),
+                            rs.getString("nombre_ball"),
+                            rs.getInt("precio_ball"),
+                            rs.getInt("probabilidad_captura")
+                    );
+                }
+                return null;
             }
         } catch (SQLException e){
             throw new PersistenciaException("Error al cargar ball", e);

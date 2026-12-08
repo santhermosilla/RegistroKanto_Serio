@@ -60,7 +60,7 @@ public class EntrenadorDAOJdbc {
                  int cantPoke = rs.getInt("cant_pokeballs");
                  int cantSuper = rs.getInt("cant_superballs");
                  int saldo = rs.getInt("saldo_entrenador");
-                 int cantAtrapados = rs.getInt("cantAtrapados");
+                 int cantAtrapados = rs.getInt("cant_atrapados");
 
                  //Atributos para filtrar
                  Integer medallas = rs.getObject("nro_medallas", Integer.class);

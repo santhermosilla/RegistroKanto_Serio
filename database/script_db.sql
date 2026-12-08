@@ -20,7 +20,7 @@ ALTER TABLE comun ADD CONSTRAINT comun_pokemon_fk
 
 CREATE TABLE raro (
     npokedex VARCHAR(5) NOT NULL PRIMARY KEY,
-    zona_especial VARCHAR(20) NOT NULL CHECK (zonaEspecial IN ('CUEVA','VOLCAN','SAFARI','OCEANO')),
+    zona_especial VARCHAR(20) NOT NULL CHECK ( zona_especial IN ('CUEVA','VOLCAN','SAFARI','OCEANO')),
     amistoso TINYINT(1) NOT NULL
 );
 
@@ -29,8 +29,8 @@ ALTER TABLE raro ADD CONSTRAINT raro_pokemon_fk
 
 CREATE TABLE legendario (
     npokedex VARCHAR(5) NOT NULL PRIMARY KEY,
-    nivel_legendario VARCHAR(20) NOT NULL CHECK (nivelLegendario IN ('LEGENDARIO','SINGULAR')),
-    origen_legendario VARCHAR(20) NOT NULL CHECK (origen IN ('NATURAL','ARTIFICIAL'))
+    nivel_legendario VARCHAR(20) NOT NULL CHECK (nivel_legendario IN ('LEGENDARIO','SINGULAR')),
+    origen_legendario VARCHAR(20) NOT NULL CHECK (origen_legendario IN ('NATURAL','ARTIFICIAL'))
 );
 
 ALTER TABLE legendario ADD CONSTRAINT legendario_pokemon_fk

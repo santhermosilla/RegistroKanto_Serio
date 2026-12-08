@@ -27,14 +27,14 @@ public class CapturaController {
     private final EntrenadorDAOJdbc entrenadorDAO = new EntrenadorDAOJdbc();
 
     private final Random random = new Random();
-    Ball pokeBall;
-    Ball superBall;
-    List<Pokemon> pokemonList;
+    private Ball pokeBall;
+    private Ball superBall;
+    private List<Pokemon> pokemonList;
     private Entrenador entrenadorActual;
     private GeneradorAparicion generadorAparicion;
     private Pokemon pokemonActual;
     private boolean capturando = false;
-    private HashMap<String, String> equipo = new HashMap<>();
+    private HashMap<String, String> equipo;
 
     @FXML
     private Label lblInfo;
@@ -148,7 +148,7 @@ public class CapturaController {
             pokeBall = ballsDAO.conseguirBall(1);
             superBall = ballsDAO.conseguirBall(2);
             pokemonList = pokemonDAO.obtenerPokemon();
-        } catch (PersistenciaException e){lblEstado.setText("Error al conseguir datos"); return;}
+        } catch (PersistenciaException e){lblEstado.setText("Error al conseguir datos " + e.getMessage()); return;}
         entrenadorActual = Sesion.getEntrenadorActual();
         if (entrenadorActual == null){return;}
         actualizarInfo();
@@ -172,7 +172,7 @@ public class CapturaController {
 
     private void actualizarGenerador(){
         try {
-            this.equipo = equipoDAO.obtenerEquipo(entrenadorActual.getId());
+            this.equipo = entrenadorActual.getEquipo();
             List<Pokemon> disponibles = new ArrayList<>();
 
             for (Pokemon p : pokemonList) {
@@ -242,6 +242,10 @@ public class CapturaController {
             AppNavigator.cambiarVista("vista-principal.fxml", "Principal");
         } catch (Exception e){
             lblEstado.setText("Error al cambiar de vista");
+            chkPoke.setSelected(true);
+            chkPoke.setDisable(true);
+            chkSuper.setSelected(true);
+            chkSuper.setDisable(true);
         }
     }
 }
