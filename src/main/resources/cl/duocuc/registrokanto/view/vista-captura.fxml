@@ -17,7 +17,7 @@
             <Button layoutX="81.0" layoutY="84.0" mnemonicParsing="false" onAction="#comprarPoke" text="PokeBall" />
             <Button layoutX="165.0" layoutY="84.0" mnemonicParsing="false" onAction="#comprarSuper" text="SuperBall" />
             <Label layoutX="132.0" layoutY="66.0" text="Comprar!" />
-            <Label fx:id="lblEstado" layoutX="50.0" layoutY="427.0" text="Label Estado" />
+            <Label fx:id="lblEstado" layoutY="427.0" prefHeight="51.0" prefWidth="310.0" text="Label Estado" />
             <CheckBox fx:id="chkPoke" layoutX="34.0" layoutY="316.0" mnemonicParsing="false" text="PokeBall" />
             <CheckBox fx:id="chkSuper" layoutX="34.0" layoutY="342.0" mnemonicParsing="false" text="SuperBall" />
          </children>
