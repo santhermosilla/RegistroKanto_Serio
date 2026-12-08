@@ -11,8 +11,8 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.RowConstraints?>
 
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duocuc.registrokanto.controller.InicialController">
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1">
    <top>
       <HBox prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
@@ -32,11 +32,11 @@
         </rowConstraints>
          <children>
             <Label alignment="CENTER" prefHeight="17.0" prefWidth="168.0" text="Usuario:" textAlignment="CENTER" />
-            <TextField prefHeight="25.0" prefWidth="349.0" promptText="Ash ketchum" GridPane.columnIndex="1" GridPane.hgrow="SOMETIMES" />
-            <Button mnemonicParsing="false" text="Iniciar Sesion" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <TextField fx:id="txtUsuario" prefHeight="25.0" prefWidth="349.0" promptText="Ash ketchum" GridPane.columnIndex="1" GridPane.hgrow="SOMETIMES" />
+            <Button mnemonicParsing="false" onAction="#iniciarSesion" text="Iniciar Sesion" GridPane.columnIndex="1" GridPane.rowIndex="1" />
             <Pane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="1">
                <children>
-                  <Button layoutX="60.0" layoutY="63.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="90.0" text="Registrarse" />
+                  <Button layoutX="60.0" layoutY="63.0" mnemonicParsing="false" onAction="#registrarse" prefHeight="25.0" prefWidth="90.0" text="Registrarse" />
                   <Label layoutX="41.0" layoutY="21.0" prefHeight="17.0" prefWidth="166.0" text="No tienes cuenta? Registrate" />
                </children>
             </Pane>
@@ -46,4 +46,7 @@
    <opaqueInsets>
       <Insets top="1.0" />
    </opaqueInsets>
+    <bottom>
+        <Label fx:id="lblEstado" prefHeight="30.0" prefWidth="600.0" BorderPane.alignment="CENTER" />
+    </bottom>
 </BorderPane>
