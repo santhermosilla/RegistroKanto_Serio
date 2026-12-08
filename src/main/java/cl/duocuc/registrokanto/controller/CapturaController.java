@@ -1,5 +1,6 @@
 package cl.duocuc.registrokanto.controller;
 
+import cl.duocuc.registrokanto.app.AppNavigator;
 import cl.duocuc.registrokanto.app.Sesion;
 import cl.duocuc.registrokanto.dao.BallsDAOJdbc;
 import cl.duocuc.registrokanto.dao.EntrenadorDAOJdbc;
@@ -26,6 +27,7 @@ public class CapturaController {
     private final BallsDAOJdbc ballsDAO = new BallsDAOJdbc();
     private final EquipoDAOJdbc equipoDAO = new EquipoDAOJdbc();
     private final EntrenadorDAOJdbc entrenadorDAO = new EntrenadorDAOJdbc();
+
     List<Pokemon> pokemonList = pokemonDAO.obtenerPokemon();
     private Entrenador entrenadorActual;
     private GeneradorAparicion generadorAparicion;
@@ -40,7 +42,13 @@ public class CapturaController {
     @FXML
     public void atrapar(){}
     @FXML
-    public void huir(){}
+    public void huir(){
+        try {
+            AppNavigator.cambiarVista("vista-principal.fxml", "Principal");
+        } catch (Exception e) {
+            lblEstado.setText("Error al volver a la vista principal");
+        }
+    }
     @FXML
     public void comprarPoke(){}
     @FXML
@@ -69,7 +77,6 @@ public class CapturaController {
 
     private void actualizarGenerador(){
         HashMap<String, String> equipo = equipoDAO.obtenerEquipo(entrenadorActual.getId());
-
         List<Pokemon> disponibles = new ArrayList<>();
 
         for (Pokemon p : pokemonList){

@@ -61,7 +61,7 @@ public class GeneradorAparicion {
     // DADO 1
     private List<Pokemon> elegirRareza() {
         double total = PorcentajeAparicion.BASE_COMUN + PorcentajeAparicion.BASE_RARO
-                + PorcentajeAparicion.BASE_LEGENDARIO; // 110
+                + PorcentajeAparicion.BASE_LEGENDARIO;
         double tirada = random.nextDouble() * total;
 
         if (tirada < PorcentajeAparicion.BASE_COMUN) {
