@@ -83,6 +83,7 @@ ALTER TABLE equipo ADD CONSTRAINT equipo_entrenador_fk
 ALTER TABLE equipo ADD CONSTRAINT equipo_pokemon_fk
     FOREIGN KEY (npokedex) REFERENCES pokemon(npokedex);
 
+
 -- INSERCION DE TIPOS ENTRENADOR
 INSERT INTO tipo_entrenador (id_tipo, nombre_tipo) VALUES
 (1, 'ERRANTE'),
@@ -407,3 +408,13 @@ INSERT INTO legendario (npokedex, nivelLegendario, origen) VALUES
 ('146','LEGENDARIO','NATURAL'),
 ('150','LEGENDARIO','ARTIFICIAL'),
 ('151','SINGULAR','NATURAL');
+
+-- INSERCION ENTRENADOR PRUEBA
+INSERT INTO entrenador (id_tipo, nombre_entrenador, pueblo_entrenador, cant_pokeballs, cant_superballs, saldo_entrenador, cant_atrapados)
+VALUES (1, 'Juan', 'Pueblo Paleta', 10, 10, 100000, 2);
+
+-- INSERCION EQUIPO DE ENTRENADOR DE PRUEBA
+INSERT INTO equipo (id_entrenador, npokedex, estado_pokemon) VALUES
+(1, '001', 'AVISTADO'),
+(1, '002', 'CAPTURADO'),
+(1, '003', 'REGISTRADO');
