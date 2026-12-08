@@ -16,6 +16,9 @@ public class EntrenadorDAOJdbc {
     private static final String SQLLISTAR = "SELECT id_entrenador, id_tipo, nombre_entrenador," +
             "pueblo_entrenador, cant_pokeballs, cant_superballs, saldo_entrenador, " +
             "cant_atrapados FROM entrenador ORDER BY id_entrenador";
+    private static final String SQLNOMBRE = "SELECT id_entrenador, id_tipo, nombre_entrenador," +
+            "pueblo_entrenador, cant_pokeballs, cant_superballs, saldo_entrenador, " +
+            "cant_atrapados FROM entrenador WHERE nombre_entrenador = ?";
     private static final String SQLINSERTAR = "INSERT INTO entrenador (nombre_entrenador," +
             "pueblo_entrenador, cant_pokeballs, cant_superballs, saldo_entrenador, cant_atrapados,id_entrenador, id_tipo) " +
             "VALUES (?,?,?,?,?,?,?,?)";
@@ -56,6 +59,36 @@ public class EntrenadorDAOJdbc {
             return entrenadores;
         } catch (SQLException e) {
             throw new PersistenciaException("Error al cargar entrenadores", e);
+        }
+    }
+
+    public Entrenador entrenadorNombre(String nombre){
+        try (Connection cn = DbConexion.getConexion();
+            PreparedStatement ps = cn.prepareStatement(SQLNOMBRE)){
+            ps.setString(1, nombre);
+            try (ResultSet rs = ps.executeQuery()){
+                String tipo;
+                int id_tipo = rs.getInt("id_tipo");
+                if (id_tipo == 1) {
+                    tipo = "Errante";
+                } else if (id_tipo == 2) {
+                    tipo = "Gimnasio";
+                } else {
+                    tipo = "Liga";
+                }
+                return new Entrenador(
+                        rs.getInt("id_entrenador"),
+                        rs.getString("nombre_entrenador"),
+                        rs.getString("pueblo_entrenador"),
+                        tipo,
+                        rs.getInt("cant_atrapados"),
+                        rs.getInt("cant_pokeballs"),
+                        rs.getInt("cant_superballs"),
+                        rs.getInt("saldo_entrenador")
+                );
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se encontro el entrenador", e);
         }
     }
 
