@@ -15,7 +15,7 @@ public class BallsDAOJdbc {
     //instanciarlos en la clase de balls. Solo se realiza un SELECT en la base de datos
 
     //Sentencia para listar tipos de balls.
-    private static final String SQLLISTAR = "SELECT id_ball, nombre_ball, precio_ball " +
+    private static final String SQLLISTAR = "SELECT id_ball, nombre_ball, precio_ball, probabilidad_captura " +
             "FROM ball ORDER BY id_ball";
 
     //Método para recuperar lista de balls
@@ -28,7 +28,8 @@ public class BallsDAOJdbc {
                 Ball ball = new Ball(
                         rs.getInt("id_ball"),
                         rs.getString("nombre_ball"),
-                        rs.getInt("precio_ball")
+                        rs.getInt("precio_ball"),
+                        rs.getInt("probabilidad_captura")
                 );
                 lista.add(ball);
             }

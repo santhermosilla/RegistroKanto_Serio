@@ -66,7 +66,8 @@ ALTER TABLE entrenador ADD CONSTRAINT entrenador_tipo_fk
 CREATE TABLE ball (
     id_ball INT(3) NOT NULL PRIMARY KEY,
     nombre_ball VARCHAR(30) NOT NULL,
-    precio_ball INT(6) NOT NULL
+    precio_ball INT(6) NOT NULL,
+    probabilidad_captura INT(3) NOT NULL
 );
 
 CREATE TABLE equipo (
@@ -82,6 +83,7 @@ ALTER TABLE equipo ADD CONSTRAINT equipo_entrenador_fk
 ALTER TABLE equipo ADD CONSTRAINT equipo_pokemon_fk
     FOREIGN KEY (npokedex) REFERENCES pokemon(npokedex);
 
+
 -- INSERCION DE TIPOS ENTRENADOR
 INSERT INTO tipo_entrenador (id_tipo, nombre_tipo) VALUES
 (1, 'ERRANTE'),
@@ -89,9 +91,9 @@ INSERT INTO tipo_entrenador (id_tipo, nombre_tipo) VALUES
 (3, 'LIGA');
 
 -- INSERCION TIPOS DE BALLS
-INSERT INTO ball (id_ball, nombre_ball, precio_ball) VALUES
-(1, 'PokeBall', 500),
-(2, 'SuperBall', 1000);
+INSERT INTO ball (id_ball, nombre_ball, precio_ball, probabilidad_captura) VALUES
+(1, 'PokeBall', 500, 15),
+(2, 'SuperBall', 1000, 40);
 
 -- INSERCION DE POKEMON
 INSERT INTO pokemon (npokedex, nombre_pokemon, tipo_pokemon) VALUES
@@ -406,3 +408,13 @@ INSERT INTO legendario (npokedex, nivelLegendario, origen) VALUES
 ('146','LEGENDARIO','NATURAL'),
 ('150','LEGENDARIO','ARTIFICIAL'),
 ('151','SINGULAR','NATURAL');
+
+-- INSERCION ENTRENADOR PRUEBA
+INSERT INTO entrenador (id_tipo, nombre_entrenador, pueblo_entrenador, cant_pokeballs, cant_superballs, saldo_entrenador, cant_atrapados)
+VALUES (1, 'Juan', 'Pueblo Paleta', 10, 10, 100000, 2);
+
+-- INSERCION EQUIPO DE ENTRENADOR DE PRUEBA
+INSERT INTO equipo (id_entrenador, npokedex, estado_pokemon) VALUES
+(1, '001', 'AVISTADO'),
+(1, '002', 'CAPTURADO'),
+(1, '003', 'REGISTRADO');

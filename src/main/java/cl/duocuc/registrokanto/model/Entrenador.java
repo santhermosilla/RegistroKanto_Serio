@@ -1,7 +1,6 @@
 package cl.duocuc.registrokanto.model;
 
 import java.util.HashMap;
-import java.util.List;
 
 public class Entrenador {
     private int id;
@@ -9,17 +8,17 @@ public class Entrenador {
 
     private String tipo;
     private int cantAtrapados;
-    private HashMap<Pokemon, String> equipo;
+    private HashMap<String, String> equipo;
     private int cantPokeBalls;
     private int cantSuperBalls;
-    private int saldo_entrenador;
+    private int saldoEntrenador;
 
     public Entrenador() {
     }
 
     public Entrenador(int id, String nombre, String pueblo, String tipo,
                       int cantAtrapados, int cantPokeBalls,
-                      int cantSuperBalls, int saldo_entrenador) {
+                      int cantSuperBalls, int saldoEntrenador) {
         this.id = id;
         this.nombre = nombre;
 
@@ -27,7 +26,7 @@ public class Entrenador {
         this.cantAtrapados = cantAtrapados;
         this.cantPokeBalls = cantPokeBalls;
         this.cantSuperBalls = cantSuperBalls;
-        this.saldo_entrenador = saldo_entrenador;
+        this.saldoEntrenador = saldoEntrenador;
     }
 
     public int getId() {
@@ -65,11 +64,11 @@ public class Entrenador {
         this.cantAtrapados = cantAtrapados;
     }
 
-    public HashMap<Pokemon, String> getEquipo() {
+    public HashMap<String, String> getEquipo() {
         return equipo;
     }
 
-    public void setEquipo(HashMap<Pokemon, String> equipo) {
+    public void setEquipo(HashMap<String, String> equipo) {
         this.equipo = equipo;
     }
 
@@ -89,11 +88,11 @@ public class Entrenador {
         this.cantSuperBalls = cantSuperBalls;
     }
 
-    public int getSaldo_entrenador() {
-        return saldo_entrenador;
+    public int getSaldoEntrenador() {
+        return saldoEntrenador;
     }
 
-    public void setSaldo_entrenador(int saldo_entrenador) {
-        this.saldo_entrenador = saldo_entrenador;
+    public void setSaldoEntrenador(int saldoEntrenador) {
+        this.saldoEntrenador = saldoEntrenador;
     }
 }

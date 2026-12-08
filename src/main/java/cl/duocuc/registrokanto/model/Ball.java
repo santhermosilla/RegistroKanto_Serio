@@ -2,13 +2,15 @@ package cl.duocuc.registrokanto.model;
 
 public class Ball {
     private int id;
-    private String nombre_ball;
-    private double precio_ball;
+    private String nombreBall;
+    private double precioBall;
+    private int probabilidadCaptura;
 
-    public Ball(int id, String nombre_ball, double precio_ball) {
+    public Ball(int id, String nombre_ball, double precio_ball, int probabilidadCaptura) {
         this.id = id;
-        this.nombre_ball = nombre_ball;
-        this.precio_ball = precio_ball;
+        this.nombreBall = nombre_ball;
+        this.precioBall = precio_ball;
+        this.probabilidadCaptura = probabilidadCaptura;
     }
 
     public int getId() {
@@ -20,18 +22,34 @@ public class Ball {
     }
 
     public String getNombre_ball() {
-        return nombre_ball;
+        return nombreBall;
     }
 
     public void setNombre_ball(String nombre_ball) {
-        this.nombre_ball = nombre_ball;
+        this.nombreBall = nombre_ball;
     }
 
-    public double getPrecio_ball() {
-        return precio_ball;
+    public double getPrecioBall() {
+        return precioBall;
     }
 
-    public void setPrecio_ball(double precio_ball) {
-        this.precio_ball = precio_ball;
+    public void setPrecioBall(double precioBall) {
+        this.precioBall = precioBall;
+    }
+
+    public String getNombreBall() {
+        return nombreBall;
+    }
+
+    public void setNombreBall(String nombreBall) {
+        this.nombreBall = nombreBall;
+    }
+
+    public int getProbabilidadCaptura() {
+        return probabilidadCaptura;
+    }
+
+    public void setProbabilidadCaptura(int probabilidadCaptura) {
+        this.probabilidadCaptura = probabilidadCaptura;
     }
 }
