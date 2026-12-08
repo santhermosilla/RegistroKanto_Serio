@@ -20,9 +20,9 @@
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
          </columnResizePolicy>
       </TableView>
-      <Button layoutX="42.0" layoutY="373.0" mnemonicParsing="false" onAction="#CerrarSesion" text="Cerrar Sesion" />
-      <Button layoutX="42.0" layoutY="461.0" mnemonicParsing="false" onAction="#EliminarCuenta" text="Eliminar cuenta" />
+      <Button layoutX="42.0" layoutY="373.0" mnemonicParsing="false" onAction="#cerrarSesion" text="Cerrar Sesion" />
+      <Button layoutX="42.0" layoutY="461.0" mnemonicParsing="false" onAction="#eliminarCuenta" text="Eliminar cuenta" />
       <Button layoutX="-165.0" layoutY="28.0" mnemonicParsing="false" text="Button" />
-      <Button layoutX="443.0" layoutY="416.0" mnemonicParsing="false" onAction="#Volver" text="Volver" />
+      <Button layoutX="443.0" layoutY="416.0" mnemonicParsing="false" onAction="#volver" text="Volver" />
    </children>
 </Pane>

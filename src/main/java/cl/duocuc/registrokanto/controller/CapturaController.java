@@ -132,6 +132,7 @@ public class CapturaController {
     @FXML
     private void initialize(){
         entrenadorActual = Sesion.getEntrenadorActual();
+        if (entrenadorActual == null){return;}
         actualizarInfo();
         actualizarGenerador();
         if (generadorAparicion == null) {return;}
