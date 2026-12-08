@@ -137,7 +137,7 @@ public class EntrenadorDAOJdbc {
         ps.setString(2, ent.getPueblo());
         ps.setInt(3, ent.getCantPokeBalls());
         ps.setInt(4, ent.getCantSuperBalls());
-        ps.setInt(5, ent.getSaldo_entrenador());
+        ps.setInt(5, ent.getSaldoEntrenador());
         ps.setInt(6, ent.getCantAtrapados());
     }
 }

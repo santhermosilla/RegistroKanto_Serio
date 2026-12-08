@@ -66,7 +66,8 @@ ALTER TABLE entrenador ADD CONSTRAINT entrenador_tipo_fk
 CREATE TABLE ball (
     id_ball INT(3) NOT NULL PRIMARY KEY,
     nombre_ball VARCHAR(30) NOT NULL,
-    precio_ball INT(6) NOT NULL
+    precio_ball INT(6) NOT NULL,
+    probabilidad_captura INT(3) NOT NULL
 );
 
 CREATE TABLE equipo (
@@ -89,9 +90,9 @@ INSERT INTO tipo_entrenador (id_tipo, nombre_tipo) VALUES
 (3, 'LIGA');
 
 -- INSERCION TIPOS DE BALLS
-INSERT INTO ball (id_ball, nombre_ball, precio_ball) VALUES
-(1, 'PokeBall', 500),
-(2, 'SuperBall', 1000);
+INSERT INTO ball (id_ball, nombre_ball, precio_ball, probabilidad_captura) VALUES
+(1, 'PokeBall', 500, 15),
+(2, 'SuperBall', 1000, 40);
 
 -- INSERCION DE POKEMON
 INSERT INTO pokemon (npokedex, nombre_pokemon, tipo_pokemon) VALUES
