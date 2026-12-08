@@ -5,8 +5,8 @@ public class EntrenadorLiga extends Entrenador{
     private boolean campeon;
 
 
-    public EntrenadorLiga(int id, String nombre, String pueblo, String tipo, int cantAtrapados, int cantPokeBalls, int cantSuperBalls, int saldo_entrenador, boolean campeon, int puesto) {
-        super(id, nombre, pueblo, tipo, cantAtrapados, cantPokeBalls, cantSuperBalls, saldo_entrenador);
+    public EntrenadorLiga(int id, String nombre, int cantAtrapados, int cantPokeBalls, int cantSuperBalls, int saldo_entrenador, boolean campeon, int puesto) {
+        super(id, nombre, cantAtrapados, cantPokeBalls, cantSuperBalls, saldo_entrenador);
         this.campeon = campeon;
         this.puesto = puesto;
     }

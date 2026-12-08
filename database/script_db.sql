@@ -44,24 +44,14 @@ CREATE TABLE legendario (
 ALTER TABLE legendario ADD CONSTRAINT legendario_pokemon_fk
     FOREIGN KEY (npokedex) REFERENCES pokemon(npokedex) ON DELETE CASCADE;
 
-CREATE TABLE tipo_entrenador (
-    id_tipo INT(1) NOT NULL PRIMARY KEY,
-    nombre_tipo VARCHAR(20) NOT NULL
-);
-
 CREATE TABLE entrenador (
     id_entrenador INT(2) NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    id_tipo INT(1) NOT NULL,
     nombre_entrenador VARCHAR(50) NOT NULL,
-    pueblo_entrenador VARCHAR(50) NOT NULL,
     cant_pokeballs INT(6) NOT NULL,
     cant_superballs INT(6) NOT NULL,
     saldo_entrenador INT(10) NOT NULL,
     cant_atrapados INT(4) NOT NULL
 );
-
-ALTER TABLE entrenador ADD CONSTRAINT entrenador_tipo_fk
-    FOREIGN KEY (id_tipo) REFERENCES tipo_entrenador(id_tipo) ON DELETE CASCADE;
 
 CREATE TABLE ball (
     id_ball INT(3) NOT NULL PRIMARY KEY,
@@ -83,12 +73,33 @@ ALTER TABLE equipo ADD CONSTRAINT equipo_entrenador_fk
 ALTER TABLE equipo ADD CONSTRAINT equipo_pokemon_fk
     FOREIGN KEY (npokedex) REFERENCES pokemon(npokedex);
 
+CREATE TABLE errante (
+    id_entrenador INT(2) NOT NULL PRIMARY KEY,
+    nro_medallas INT(1) NOT NULL,
+    botas_activas TINYINT(1) NOT NULL
+);
 
--- INSERCION DE TIPOS ENTRENADOR
-INSERT INTO tipo_entrenador (id_tipo, nombre_tipo) VALUES
-(1, 'ERRANTE'),
-(2, 'GIMNASIO'),
-(3, 'LIGA');
+ALTER TABLE errante ADD CONSTRAINT errante_entrenador_fk
+    FOREIGN KEY (id_entrenador) REFERENCES entrenador(id_entrenador) ON DELETE CASCADE;
+
+CREATE TABLE gimnasio (
+    id_entrenador INT(2) NOT NULL PRIMARY KEY,
+    pueblo_gimnasio VARCHAR(30) NOT NULL,
+    tipo_gimnasio VARCHAR(25) NOT NULL
+);
+
+ALTER TABLE gimnasio ADD CONSTRAINT gimnasio_entrenador_fk
+    FOREIGN KEY (id_entrenador) REFERENCES entrenador(id_entrenador) ON DELETE CASCADE;
+
+CREATE TABLE liga (
+    id_entrenador INT(2) NOT NULL PRIMARY KEY,
+    puesto_liga INT(2) NOT NULL,
+    campeon_liga TINYINT(1) NOT NULL
+);
+
+ALTER TABLE liga ADD CONSTRAINT liga_entrenador_fk
+    FOREIGN KEY (id_entrenador) REFERENCES entrenador(id_entrenador) ON DELETE CASCADE;
+
 
 -- INSERCION TIPOS DE BALLS
 INSERT INTO ball (id_ball, nombre_ball, precio_ball, probabilidad_captura) VALUES
@@ -410,8 +421,10 @@ INSERT INTO legendario (npokedex, nivelLegendario, origen) VALUES
 ('151','SINGULAR','NATURAL');
 
 -- INSERCION ENTRENADOR PRUEBA
-INSERT INTO entrenador (id_tipo, nombre_entrenador, pueblo_entrenador, cant_pokeballs, cant_superballs, saldo_entrenador, cant_atrapados)
-VALUES (1, 'Juan', 'Pueblo Paleta', 10, 10, 100000, 2);
+INSERT INTO entrenador (nombre_entrenador, cant_pokeballs, cant_superballs, saldo_entrenador, cant_atrapados)
+VALUES ( 'Juan', 10, 10, 10000, 2);
+INSERT INTO errante (id_entrenador, nro_medallas, botas_activas)
+VALUES (1, 4, 1);
 
 -- INSERCION EQUIPO DE ENTRENADOR DE PRUEBA
 INSERT INTO equipo (id_entrenador, npokedex, estado_pokemon) VALUES

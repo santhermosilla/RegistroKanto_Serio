@@ -5,9 +5,9 @@ public class EntrenadorGimnasio extends Entrenador {
     private String tipoUsado;
 
 
-    public EntrenadorGimnasio(int id, String nombre, String pueblo, String tipo, int cantAtrapados, int cantPokeBalls, int cantSuperBalls, int saldo_entrenador, String pueblo1, String tipoUsado) {
-        super(id, nombre, pueblo, tipo, cantAtrapados, cantPokeBalls, cantSuperBalls, saldo_entrenador);
-        this.pueblo = pueblo1;
+    public EntrenadorGimnasio(int id, String nombre, int cantAtrapados, int cantPokeBalls, int cantSuperBalls, int saldo_entrenador, String pueblo, String tipoUsado) {
+        super(id, nombre, cantAtrapados, cantPokeBalls, cantSuperBalls, saldo_entrenador);
+        this.pueblo = pueblo;
         this.tipoUsado = tipoUsado;
     }
 

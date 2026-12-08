@@ -5,8 +5,6 @@ import java.util.HashMap;
 public class Entrenador {
     private int id;
     private String nombre;
-
-    private String tipo;
     private int cantAtrapados;
     private HashMap<String, String> equipo;
     private int cantPokeBalls;
@@ -16,13 +14,11 @@ public class Entrenador {
     public Entrenador() {
     }
 
-    public Entrenador(int id, String nombre, String pueblo, String tipo,
+    public Entrenador(int id, String nombre,
                       int cantAtrapados, int cantPokeBalls,
                       int cantSuperBalls, int saldoEntrenador) {
         this.id = id;
         this.nombre = nombre;
-
-        this.tipo = tipo;
         this.cantAtrapados = cantAtrapados;
         this.cantPokeBalls = cantPokeBalls;
         this.cantSuperBalls = cantSuperBalls;
@@ -45,16 +41,6 @@ public class Entrenador {
         this.nombre = nombre;
     }
 
-
-
-
-    public String getTipo() {
-        return tipo;
-    }
-
-    public void setTipo(String tipo) {
-        this.tipo = tipo;
-    }
 
     public int getCantAtrapados() {
         return cantAtrapados;

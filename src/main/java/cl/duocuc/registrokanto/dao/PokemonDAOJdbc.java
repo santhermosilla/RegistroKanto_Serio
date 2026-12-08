@@ -52,7 +52,6 @@ public class PokemonDAOJdbc {
             }
             return pokemons;
         } catch (SQLException e){
-            System.err.println(e);
             throw new PersistenciaException("Error al cargar pokemon", e);
         }
     }
