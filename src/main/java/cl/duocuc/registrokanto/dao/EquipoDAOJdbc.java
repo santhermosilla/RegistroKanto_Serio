@@ -13,7 +13,7 @@ public class EquipoDAOJdbc {
     //retornará un HashMap, para manejar el estado del pokemón en relación al entrenador.
     //Se recupera únicamente el número de pokedex del pókemon, luego a partir de este se obtendrá
     //los datos del respectivo pokemon y luego se armará el equipo del entrenador con las instancias
-    //de cada pokemon en otro como parte del model (supongo).
+    //de cada pokemon en otro como parte del model.
 
     //Para este método de listar, se utiliza un select en el que se recupera el equipo según el id del entrenador
     private static final String SQLLISTAR = "SELECT npokedex, estado_pokemon FROM " +
@@ -27,7 +27,7 @@ public class EquipoDAOJdbc {
     public HashMap<String, String> obtenerEquipo(int id) {
         HashMap<String, String> equipo = new HashMap<>();
         try (Connection cn = DbConexion.getConexion();
-             PreparedStatement ps = cn.prepareStatement(SQLLISTAR);) {
+             PreparedStatement ps = cn.prepareStatement(SQLLISTAR)) {
             ps.setInt(1, id);
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {

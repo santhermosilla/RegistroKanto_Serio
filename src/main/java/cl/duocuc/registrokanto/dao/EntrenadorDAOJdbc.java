@@ -60,7 +60,7 @@ public class EntrenadorDAOJdbc {
                  int cantPoke = rs.getInt("cant_pokeballs");
                  int cantSuper = rs.getInt("cant_superballs");
                  int saldo = rs.getInt("saldo_entrenador");
-                 int cant_atrapados = rs.getInt("cant_atrapados");
+                 int cantAtrapados = rs.getInt("cantAtrapados");
 
                  //Atributos para filtrar
                  Integer medallas = rs.getObject("nro_medallas", Integer.class);
@@ -70,20 +70,20 @@ public class EntrenadorDAOJdbc {
                  if (medallas != null){
                      entrenadores.add(
                              new EntrenadorErrante(
-                             id, nombre, cant_atrapados, cantPoke, cantSuper, saldo,
+                             id, nombre, cantAtrapados, cantPoke, cantSuper, saldo,
                              rs.getBoolean("botas_activas"), medallas
                      ));
                  } else if (pueblo != null) {
                      entrenadores.add(
                              new EntrenadorGimnasio(
-                                     id, nombre, cant_atrapados, cantPoke, cantSuper, saldo,
+                                     id, nombre, cantAtrapados, cantPoke, cantSuper, saldo,
                                      pueblo, rs.getString("tipo_gimnasio")
                              )
                      );
                  } else if (puesto != null) {
                     entrenadores.add(
                             new EntrenadorLiga(
-                                    id, nombre, cant_atrapados, cantPoke, cantSuper, saldo,
+                                    id, nombre, cantAtrapados, cantPoke, cantSuper, saldo,
                                     rs.getBoolean("campeon_liga"),puesto
                             )
                     );
@@ -115,7 +115,7 @@ public class EntrenadorDAOJdbc {
                     cn.commit();
                 } catch (SQLException e){
                     cn.rollback();
-                    throw new RuntimeException();
+                    throw new RuntimeException(e);
                 }
             } else if (en.getClass() == EntrenadorGimnasio.class) {
                 try(PreparedStatement psgi = cn.prepareStatement(SQLINSERTARGIMNASIO)){
@@ -126,7 +126,7 @@ public class EntrenadorDAOJdbc {
                     cn.commit();
                 } catch (SQLException e){
                     cn.rollback();
-                    throw new RuntimeException();
+                    throw new RuntimeException(e);
                 }
             } else if (en.getClass() == EntrenadorLiga.class) {
                 try(PreparedStatement psli = cn.prepareStatement(SQLINSERTARLIGA)){
@@ -137,12 +137,13 @@ public class EntrenadorDAOJdbc {
                     cn.commit();
                 } catch (SQLException e){
                     cn.rollback();
-                    throw new RuntimeException();
+                    throw new RuntimeException(e);
                 }
             } else {
                 cn.rollback();
                 throw new RuntimeException();
             }
+            cn.commit();
         } catch (SQLException | RuntimeException e){
             throw new PersistenciaException("Error al ingresar entrenador", e);
         }
@@ -168,7 +169,7 @@ public class EntrenadorDAOJdbc {
                     cn.commit();
                 } catch (SQLException e){
                     cn.rollback();
-                    throw new RuntimeException();
+                    throw new RuntimeException(e);
                 }
             } else if (en.getClass() == EntrenadorGimnasio.class) {
                 try (PreparedStatement psgi = cn.prepareStatement(SQLACTUALIZARGIMNASIO)){
@@ -179,7 +180,7 @@ public class EntrenadorDAOJdbc {
                     cn.commit();
                 } catch (SQLException e){
                     cn.rollback();
-                    throw new RuntimeException();
+                    throw new RuntimeException(e);
                 }
             } else if (en.getClass() == EntrenadorLiga.class) {
                 try (PreparedStatement psli = cn.prepareStatement(SQLACTUALIZARLIGA)){
@@ -190,9 +191,13 @@ public class EntrenadorDAOJdbc {
                     cn.commit();
                 } catch (SQLException e){
                     cn.rollback();
-                    throw new RuntimeException();
+                    throw new RuntimeException(e);
                 }
+            } else {
+                cn.rollback();
+                throw new RuntimeException("Error al conseguir tipo de entrenador");
             }
+            cn.commit();
         } catch (SQLException | RuntimeException e){
             throw new PersistenciaException("Error al actualizar entrenador", e);
         }

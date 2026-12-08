@@ -16,11 +16,11 @@ public abstract class Pokemon {
 
     }
 
-    public String getnPokedex() {
+    public String getNPokedex() {
         return nPokedex;
     }
 
-    public void setnPokedex(String nPokedex) {
+    public void setNPokedex(String nPokedex) {
         this.nPokedex = nPokedex;
     }
 

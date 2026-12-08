@@ -9,12 +9,10 @@ import java.util.Random;
 /**
  * Decide que Pokemon aparece. Funciona como tirar DOS DADOS:
  *
- * DADO 1 - la rareza: se tira un numero entre 0 y la suma de las bases (60 + 40 + 10 = 110).
- *      0 a 60    -> sale un comun        (BASE_COMUN = 60)
- *      60 a 100  -> sale un raro         (BASE_RARO = 40)
- *      100 a 110 -> sale un legendario   (BASE_LEGENDARIO = 10)
- *      Como las bases suman 110 y no 100, los porcentajes reales de cada rareza son
- *      60/110 = 54,5 %, 40/110 = 36,4 % y 10/110 = 9,1 %.
+ * DADO 1 - la rareza: se tira un numero entre 0 y la suma de las bases.
+ *      0 a 55    -> sale un comun        (BASE_COMUN = 60)
+ *      55 a 90  -> sale un raro         (BASE_RARO = 40)
+ *      90 a 100 -> sale un legendario   (BASE_LEGENDARIO = 10)
  *
  * DADO 2 - el Pokemon: dentro de la rareza que salio, cada Pokemon tiene un "puntaje"
  *      (lo que devuelve calcularProbabilidadAparicion()). Un Pokemon con mas puntaje

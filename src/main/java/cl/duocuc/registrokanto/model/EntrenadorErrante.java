@@ -21,8 +21,8 @@ public class EntrenadorErrante extends Entrenador{
         this.cantidadMedallas = cantidadMedallas;
     }
 
-    public EntrenadorErrante(int id, String nombre, int cantAtrapados, int cantPokeBalls, int cantSuperBalls, int saldo_entrenador, boolean botasActivas, int cantidadMedallas) {
-        super(id, nombre, cantAtrapados, cantPokeBalls, cantSuperBalls, saldo_entrenador);
+    public EntrenadorErrante(int id, String nombre, int cantAtrapados, int cantPokeBalls, int cantSuperBalls, int saldoEntrenador, boolean botasActivas, int cantidadMedallas) {
+        super(id, nombre, cantAtrapados, cantPokeBalls, cantSuperBalls, saldoEntrenador);
         this.botasActivas = botasActivas;
         this.cantidadMedallas = cantidadMedallas;
     }

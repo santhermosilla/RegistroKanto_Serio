@@ -22,7 +22,7 @@ public class AppNavigator {
             mainStage.setTitle(titulo);
 
             if (mainStage.getScene() == null) {
-                mainStage.setScene(new Scene(root));
+                mainStage.setScene(new Scene(root,700,500));
             } else {
                 mainStage.getScene().setRoot(root);
             }

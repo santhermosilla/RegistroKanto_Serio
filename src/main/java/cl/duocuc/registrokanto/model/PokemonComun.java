@@ -10,11 +10,11 @@ public class PokemonComun extends Pokemon implements PorcentajeAparicion {
         this.rutaAparicion = rutaAparicion;
     }
 
-    public String gethoraActividad() {
+    public String getHoraActividad() {
         return horaActividad;
     }
 
-    public void setTipoActividad(String horaActividad) {
+    public void setHoraActividad(String horaActividad) {
         this.horaActividad = horaActividad;
     }
 

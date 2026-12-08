@@ -27,10 +27,10 @@ public class CapturaController {
     private final EntrenadorDAOJdbc entrenadorDAO = new EntrenadorDAOJdbc();
 
     private final Random random = new Random();
-    List<Ball> balls = ballsDAO.listarBalls();
-    Ball pokeBall = balls.getFirst();
-    Ball superBall = balls.getLast();
-    List<Pokemon> pokemonList = pokemonDAO.obtenerPokemon();
+    List<Ball> balls;
+    Ball pokeBall;
+    Ball superBall;
+    List<Pokemon> pokemonList;
     private Entrenador entrenadorActual;
     private GeneradorAparicion generadorAparicion;
     private Pokemon pokemonActual;
@@ -108,11 +108,15 @@ public class CapturaController {
             lblEstado.setText("No te alcanza (pobreton)");
             return;
         }
-        entrenadorActual.setCantPokeBalls(entrenadorActual.getCantPokeBalls() + 1);
-        entrenadorActual.setSaldoEntrenador(entrenadorActual.getSaldoEntrenador() - (int) precio);
-        entrenadorDAO.actualizarEntrenador(entrenadorActual);
-        actualizarInfo();
-        lblEstado.setText("Compra exitosa!");
+        try {
+            entrenadorActual.setCantPokeBalls(entrenadorActual.getCantPokeBalls() + 1);
+            entrenadorActual.setSaldoEntrenador(entrenadorActual.getSaldoEntrenador() - (int) precio);
+            entrenadorDAO.actualizarEntrenador(entrenadorActual);
+            actualizarInfo();
+            lblEstado.setText("Compra exitosa!");
+        } catch (PersistenciaException e){
+            lblEstado.setText("Error al realizar compra");
+        }
     }
 
     @FXML
@@ -122,15 +126,23 @@ public class CapturaController {
             lblEstado.setText("No te alcanza (pobreton)");
             return;
         }
-        entrenadorActual.setCantSuperBalls(entrenadorActual.getCantSuperBalls() + 1);
-        entrenadorActual.setSaldoEntrenador(entrenadorActual.getSaldoEntrenador() - (int) precio);
-        entrenadorDAO.actualizarEntrenador(entrenadorActual);
-        actualizarInfo();
-        lblEstado.setText("Compra exitosa!");
-}
+        try {
+            entrenadorActual.setCantSuperBalls(entrenadorActual.getCantSuperBalls() + 1);
+            entrenadorActual.setSaldoEntrenador(entrenadorActual.getSaldoEntrenador() - (int) precio);
+            entrenadorDAO.actualizarEntrenador(entrenadorActual);
+            actualizarInfo();
+            lblEstado.setText("Compra exitosa!");
+        } catch (PersistenciaException e){
+            lblEstado.setText("Error al generar compra");
+        }}
 
     @FXML
     private void initialize(){
+        try{
+            balls = ballsDAO.listarBalls();
+            pokemonList = pokemonDAO.obtenerPokemon();
+
+        } catch (PersistenciaException e){lblEstado.setText("Error al conseguir datos"); return;}
         entrenadorActual = Sesion.getEntrenadorActual();
         if (entrenadorActual == null){return;}
         actualizarInfo();
@@ -158,7 +170,7 @@ public class CapturaController {
             List<Pokemon> disponibles = new ArrayList<>();
 
             for (Pokemon p : pokemonList) {
-                String estado = equipo.get(p.getnPokedex());
+                String estado = equipo.get(p.getNPokedex());
 
                 if ("AVISTADO".equalsIgnoreCase(estado) || estado == null) {
                     disponibles.add(p);
@@ -188,7 +200,7 @@ public class CapturaController {
                 try {
                     equipoDAO.insertarPokeEquipo(
                             entrenadorActual.getId(),
-                            pokemonActual.getnPokedex(),
+                            pokemonActual.getNPokedex(),
                             "CAPTURADO");
                     entrenadorActual.setCantAtrapados(entrenadorActual.getCantAtrapados() + 1);
                     entrenadorDAO.actualizarEntrenador(entrenadorActual);
@@ -198,13 +210,16 @@ public class CapturaController {
                     atrapado.setContentText("Felicidades!, has atrapado a tu pokemon número " + entrenadorActual.getCantAtrapados() );
                     atrapado.setOnHidden(ev -> huir());
                     atrapado.show();
-                    huir();
                 } catch (PersistenciaException e){
                     lblEstado.setText("Error al procesar pokemon " + e.getMessage());
                 }
             } else {
                 lblEstado.setText("No lo lograste atrapar!");
+                try{
                 entrenadorDAO.actualizarEntrenador(entrenadorActual);
+                } catch (PersistenciaException e){
+                    lblEstado.setText("Error al actualizar entrenador");
+                }
                 actualizarInfo();
             }
     }

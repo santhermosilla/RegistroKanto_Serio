@@ -2,9 +2,9 @@ package cl.duocuc.registrokanto.model;
 
 public class PokemonRaro extends Pokemon implements PorcentajeAparicion {
     private String zonaEspecial;
-    private Boolean esAmistoso;
+    private boolean esAmistoso;
 
-    public PokemonRaro(String nPokedex, String nombre, String tipo, String zonaEspecial, Boolean esAmistoso) {
+    public PokemonRaro(String nPokedex, String nombre, String tipo, String zonaEspecial, boolean esAmistoso) {
         super(nPokedex, nombre, tipo);
         this.zonaEspecial = zonaEspecial;
         this.esAmistoso = esAmistoso;
@@ -18,11 +18,11 @@ public class PokemonRaro extends Pokemon implements PorcentajeAparicion {
         this.zonaEspecial = zonaEspecial;
     }
 
-    public Boolean getEsAmistoso() {
+    public boolean isAmistoso() {
         return esAmistoso;
     }
 
-    public void setEsAmistoso(Boolean esAmistoso) {
+    public void setEsAmistoso(boolean esAmistoso) {
         this.esAmistoso = esAmistoso;
     }
 

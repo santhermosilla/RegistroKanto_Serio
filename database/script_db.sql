@@ -3,14 +3,6 @@ CREATE DATABASE registrokanto CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci;
 
 USE registrokanto;
 
-DROP TABLE IF EXISTS pokemon;
-DROP TABLE IF EXISTS comun;
-DROP TABLE IF EXISTS raro;
-DROP TABLE IF EXISTS legendario;
-DROP TABLE IF EXISTS tipo_entrenador;
-DROP TABLE IF EXISTS entrenador;
-DROP TABLE IF EXISTS ball;
-
 CREATE TABLE pokemon (
     npokedex VARCHAR(5) NOT NULL PRIMARY KEY,
     nombre_pokemon VARCHAR(40) NOT NULL,
@@ -19,8 +11,8 @@ CREATE TABLE pokemon (
 
 CREATE TABLE comun (
     npokedex VARCHAR(5) NOT NULL PRIMARY KEY,
-    horaActividad VARCHAR(8) NOT NULL CHECK (horaActividad IN ('DIA','TARDE','NOCHE')),
-    rutaAparicion INT(3) NOT NULL
+    hora_actividad VARCHAR(8) NOT NULL CHECK (hora_actividad IN ('DIA','TARDE','NOCHE')),
+    ruta_aparicion INT(4) NOT NULL
 );
 
 ALTER TABLE comun ADD CONSTRAINT comun_pokemon_fk
@@ -28,8 +20,8 @@ ALTER TABLE comun ADD CONSTRAINT comun_pokemon_fk
 
 CREATE TABLE raro (
     npokedex VARCHAR(5) NOT NULL PRIMARY KEY,
-    zonaEspecial VARCHAR(20) NOT NULL CHECK (zonaEspecial IN ('CUEVA','VOLCAN','SAFARI','OCEANO')),
-    esAmistoso TINYINT(1) NOT NULL
+    zona_especial VARCHAR(20) NOT NULL CHECK (zonaEspecial IN ('CUEVA','VOLCAN','SAFARI','OCEANO')),
+    amistoso TINYINT(1) NOT NULL
 );
 
 ALTER TABLE raro ADD CONSTRAINT raro_pokemon_fk
@@ -37,15 +29,15 @@ ALTER TABLE raro ADD CONSTRAINT raro_pokemon_fk
 
 CREATE TABLE legendario (
     npokedex VARCHAR(5) NOT NULL PRIMARY KEY,
-    nivelLegendario VARCHAR(20) NOT NULL CHECK (nivelLegendario IN ('LEGENDARIO','SINGULAR')),
-    origen VARCHAR(20) NOT NULL CHECK (origen IN ('NATURAL','ARTIFICIAL'))
+    nivel_legendario VARCHAR(20) NOT NULL CHECK (nivelLegendario IN ('LEGENDARIO','SINGULAR')),
+    origen_legendario VARCHAR(20) NOT NULL CHECK (origen IN ('NATURAL','ARTIFICIAL'))
 );
 
 ALTER TABLE legendario ADD CONSTRAINT legendario_pokemon_fk
     FOREIGN KEY (npokedex) REFERENCES pokemon(npokedex) ON DELETE CASCADE;
 
 CREATE TABLE entrenador (
-    id_entrenador INT(2) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    id_entrenador INT(4) NOT NULL AUTO_INCREMENT PRIMARY KEY,
     nombre_entrenador VARCHAR(50) NOT NULL,
     cant_pokeballs INT(6) NOT NULL,
     cant_superballs INT(6) NOT NULL,
@@ -57,25 +49,25 @@ CREATE TABLE ball (
     id_ball INT(3) NOT NULL PRIMARY KEY,
     nombre_ball VARCHAR(30) NOT NULL,
     precio_ball INT(6) NOT NULL,
-    probabilidad_captura INT(3) NOT NULL
+    probabilidad_captura INT(4) NOT NULL
 );
 
 CREATE TABLE equipo (
-    id_entrenador INT(2) NOT NULL,
+    id_entrenador INT(4) NOT NULL,
     npokedex VARCHAR(5) NOT NULL,
     estado_pokemon VARCHAR(25) CHECK (estado_pokemon IN ('AVISTADO','CAPTURADO','REGISTRADO')),
     CONSTRAINT equipo_pk PRIMARY KEY (id_entrenador, npokedex)
 );
 
 ALTER TABLE equipo ADD CONSTRAINT equipo_entrenador_fk
-    FOREIGN KEY (id_entrenador) REFERENCES entrenador(id_entrenador);
+    FOREIGN KEY (id_entrenador) REFERENCES entrenador(id_entrenador) ON DELETE CASCADE;
 
 ALTER TABLE equipo ADD CONSTRAINT equipo_pokemon_fk
     FOREIGN KEY (npokedex) REFERENCES pokemon(npokedex);
 
 CREATE TABLE errante (
-    id_entrenador INT(2) NOT NULL PRIMARY KEY,
-    nro_medallas INT(1) NOT NULL,
+    id_entrenador INT(4) NOT NULL PRIMARY KEY,
+    nro_medallas INT(2) NOT NULL,
     botas_activas TINYINT(1) NOT NULL
 );
 
@@ -83,7 +75,7 @@ ALTER TABLE errante ADD CONSTRAINT errante_entrenador_fk
     FOREIGN KEY (id_entrenador) REFERENCES entrenador(id_entrenador) ON DELETE CASCADE;
 
 CREATE TABLE gimnasio (
-    id_entrenador INT(2) NOT NULL PRIMARY KEY,
+    id_entrenador INT(4) NOT NULL PRIMARY KEY,
     pueblo_gimnasio VARCHAR(30) NOT NULL,
     tipo_gimnasio VARCHAR(25) NOT NULL
 );
@@ -92,7 +84,7 @@ ALTER TABLE gimnasio ADD CONSTRAINT gimnasio_entrenador_fk
     FOREIGN KEY (id_entrenador) REFERENCES entrenador(id_entrenador) ON DELETE CASCADE;
 
 CREATE TABLE liga (
-    id_entrenador INT(2) NOT NULL PRIMARY KEY,
+    id_entrenador INT(4) NOT NULL PRIMARY KEY,
     puesto_liga INT(2) NOT NULL,
     campeon_liga TINYINT(1) NOT NULL
 );
@@ -261,7 +253,7 @@ INSERT INTO pokemon (npokedex, nombre_pokemon, tipo_pokemon) VALUES
 ('151','Mew','Psíquico');
 
 -- TABLA COMUN
-INSERT INTO comun (npokedex, horaActividad, rutaAparicion) VALUES
+INSERT INTO comun (npokedex, hora_actividad, ruta_aparicion) VALUES
 ('010','DIA',2),
 ('011','DIA',2),
 ('012','DIA',2),
@@ -358,7 +350,7 @@ INSERT INTO comun (npokedex, horaActividad, rutaAparicion) VALUES
 ('129','DIA',6);
 
 -- TABLA RARO
-INSERT INTO raro (npokedex, zonaEspecial, esAmistoso) VALUES
+INSERT INTO raro (npokedex, zona_especial,amistoso) VALUES
 ('001','SAFARI',1),
 ('002','SAFARI',1),
 ('003','SAFARI',1),
@@ -413,7 +405,7 @@ INSERT INTO raro (npokedex, zonaEspecial, esAmistoso) VALUES
 ('149','SAFARI',1);
 
 -- TABLA LEGENDARIO
-INSERT INTO legendario (npokedex, nivelLegendario, origen) VALUES
+INSERT INTO legendario (npokedex, nivel_legendario, origen_legendario) VALUES
 ('144','LEGENDARIO','NATURAL'),
 ('145','LEGENDARIO','NATURAL'),
 ('146','LEGENDARIO','NATURAL'),

@@ -21,14 +21,6 @@ public class Ball {
         this.id = id;
     }
 
-    public String getNombre_ball() {
-        return nombreBall;
-    }
-
-    public void setNombre_ball(String nombre_ball) {
-        this.nombreBall = nombre_ball;
-    }
-
     public double getPrecioBall() {
         return precioBall;
     }

@@ -6,5 +6,7 @@ module cl.duocuc.registrokanto {
 
     opens cl.duocuc.registrokanto.controller to javafx.fxml;
     opens cl.duocuc.registrokanto.app to javafx.fxml;
+    opens cl.duocuc.registrokanto.model to javafx.base;
+
     exports cl.duocuc.registrokanto.app;
 }
