@@ -16,7 +16,7 @@ import java.util.List;
 public class PokemonDAOJdbc {
 
     private static final String SQLLISTARPOKEMON = "SELECT p.npokedex, p.nombre_pokemon, p.tipo_pokemon, c.hora_actividad, c.ruta_aparicion," +
-            "r.zona_especial, r.amistoso, l.nivel_legendario, l.origen_legendario " +
+            "r.zonaEspecial, r.amistoso, l.nivel_legendario, l.origen_legendario " +
             "FROM pokemon p LEFT JOIN comun c ON p.npokedex = c.npokedex " +
             "LEFT JOIN raro r ON p.npokedex = r.npokedex " +
             "LEFT JOIN legendario l ON p.npokedex = l.npokedex " +
@@ -33,7 +33,7 @@ public class PokemonDAOJdbc {
                 String tipo = rs.getString("tipo_pokemon");
 
                 String horaActividad = rs.getString("hora_actividad");
-                String zonaEspecial = rs.getString("zona_especial");
+                String zonaEspecial = rs.getString("zonaEspecial");
                 String nivelLegendario = rs.getString("nivel_legendario");
 
                 if (horaActividad != null){
