@@ -79,7 +79,7 @@ public class PrincipalController {
     }
     @FXML
     private void atrapar(){
-        AppNavigator.cambiarVista("vista-atrapar.fxml","Atrapar!");
+        AppNavigator.cambiarVista("vista-captura.fxml","Atrapar!");
     }
     @FXML
     private void tienda(){
