@@ -58,6 +58,7 @@ public class InicialController {
         } catch (PersistenciaException e) {
             lblEstado.setText(e.getMessage()); // error de base de datos
         } catch (Exception e) {
+            e.printStackTrace();
             lblEstado.setText("Error al abrir la vista principal");// error al cargar la pantalla
             lblEstado.setStyle("-fx-text-fill: red");
         }

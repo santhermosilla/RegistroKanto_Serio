@@ -7,7 +7,7 @@ public class MainApp extends Application {
     @Override
     public void start(Stage primaryStage) {
         AppNavigator.setStage(primaryStage);
-        AppNavigator.cambiarVista("vista-principal.fxml", "Bienvenido a Registro Kanto!");
+        AppNavigator.cambiarVista("vista-inicial.fxml", "Bienvenido a Registro Kanto!");
     }
 
     public static void main(String[] args){
