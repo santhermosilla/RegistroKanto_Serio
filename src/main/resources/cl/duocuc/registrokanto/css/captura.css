@@ -1,0 +1,40 @@
+/* ===== Fondo general ===== */
+.captura-root {
+    -fx-background-color: #EEF3F1;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+}
+
+/* ===== Arena (donde aparece el Pokémon) ===== */
+.arena {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #D3E3DD;
+    -fx-border-radius: 12;
+    -fx-padding: 16;
+}
+
+.arena-titulo {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #085041;
+}
+
+.plataforma {
+    -fx-fill: #CDEFE2;
+}
+
+/* ===== Tarjetas del panel derecho ===== */
+.tarjeta {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #D3E3DD;
+    -fx-border-radius: 10;
+    -fx-padding: 10 12 10 12;
+}
+
+.tarjeta-titulo {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #5F7A72;
+}
