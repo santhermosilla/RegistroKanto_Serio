@@ -9,6 +9,7 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 
@@ -41,7 +42,7 @@ public class PrincipalController {
         Sesion.setEquipo(equipoDAO.obtenerEquipo(entrenador.getId()));
 
         usuario.setText("Usuario:" + entrenador.getNombre());
-        saldo.setText("Saldo: " + entrenador.getSaldoEntrenador());
+        saldo.setText("Saldo: $" + entrenador.getSaldoEntrenador());
 
         colPokedex.setCellValueFactory(CellData -> new SimpleStringProperty(CellData.getValue().getNPokedex()));
         colPokemon.setCellValueFactory(CellData -> new SimpleStringProperty(CellData.getValue().getNombre()));
@@ -61,6 +62,22 @@ public class PrincipalController {
             return new SimpleStringProperty(rareza);
         });
         colEstado.setCellValueFactory(CellData ->{
+            colEstado.setCellFactory(col -> new TableCell<Pokemon, String>() {
+                @Override
+                protected void updateItem(String estado, boolean empty) {
+                    super.updateItem(estado, empty);
+                    getStyleClass().remove("capturado");     // 1. limpio el color anterior
+
+                    if (empty || estado == null) {           // 2. celda vacía: sin texto
+                        setText(null);
+                        return;
+                    }
+                    setText(estado);                         // 3. escribo el estado
+                    if ("CAPTURADO".equals(estado)) {        // 4. ¿es mío? lo pinto
+                        getStyleClass().add("capturado");
+                    }
+                }
+            });
             String estado =Sesion.getEquipo().get(CellData.getValue().getNPokedex());
             if(estado==null){
                 estado="SIN VER";
@@ -71,6 +88,7 @@ public class PrincipalController {
     }
     @FXML
     private void cerrarSesion(){
+        Sesion.setEntrenadorActual(null);
         AppNavigator.cambiarVista("vista-inicial.fxml" ,"Bienvenido a Registro Kanto!");
     }
     @FXML
@@ -85,6 +103,11 @@ public class PrincipalController {
     private void tienda(){
         AppNavigator.cambiarVista("vista-tienda.fxml","Tienda!");
     }
+    @FXML
+    private void vender(){
+        AppNavigator.cambiarVista("vista-venta.fxml","Venta Pokemon!");
+    }
+
 
 
 }

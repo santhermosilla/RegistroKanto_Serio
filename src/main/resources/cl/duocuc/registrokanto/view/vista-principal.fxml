@@ -1,25 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="cl.duocuc.registrokanto.controller.PrincipalController">
-   <children>
-      <TableView fx:id="tblPokemon" prefHeight="500.0" prefWidth="373.0">
-        <columns>
-          <TableColumn fx:id="colPokedex" prefWidth="75.0" text="N-Pokedex" />
-          <TableColumn fx:id="colPokemon" prefWidth="75.0" text="Pokemon" />
-            <TableColumn fx:id="colTipo" prefWidth="75.0" text="Tipo" />
-            <TableColumn fx:id="colRareza" prefWidth="75.0" text="Rareza" />
-            <TableColumn fx:id="colEstado" prefWidth="75.0" text="Estado" />
-        </columns>
-      </TableView>
-      <Label fx:id="saldo" layoutX="498.0" layoutY="58.0" prefHeight="17.0" prefWidth="121.0" text="Saldo:" />
-      <Button layoutX="533.0" layoutY="256.0" mnemonicParsing="false" onAction="#atrapar" prefHeight="25.0" prefWidth="121.0" text="Atrapar" />
-      <Button layoutX="535.0" layoutY="301.0" mnemonicParsing="false" onAction="#tienda" prefHeight="25.0" prefWidth="121.0" text="Ir a tienda" />
-      <Button layoutX="533.0" layoutY="342.0" mnemonicParsing="false" onAction="#cerrarSesion" prefHeight="25.0" prefWidth="121.0" text="Cerrar Sesion" />
-      <Label fx:id="usuario" layoutX="492.0" layoutY="14.0" prefHeight="17.0" prefWidth="204.0" text="Usuario:" />
-      <Button layoutX="535.0" layoutY="214.0" mnemonicParsing="false" onAction="#verEntrenadores" prefHeight="25.0" prefWidth="121.0" text="Entrenadores" />
-   </children>
-</Pane>
+<BorderPane prefHeight="500.0" prefWidth="700.0" styleClass="captura-root" stylesheets="@../css/vistasBonitas.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duocuc.registrokanto.controller.PrincipalController">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16" />
+    </padding>
+
+    <top>
+        <Label styleClass="arena-titulo" text="Mi Pokédex" />
+    </top>
+
+    <center>
+        <TableView fx:id="tblPokemon">
+            <BorderPane.margin>
+                <Insets top="12" right="12" />
+            </BorderPane.margin>
+            <columns>
+                <TableColumn fx:id="colPokedex" text="N-Pokedex" />
+                <TableColumn fx:id="colPokemon" text="Pokemon" />
+                <TableColumn fx:id="colTipo" text="Tipo" />
+                <TableColumn fx:id="colRareza" text="Rareza" />
+                <TableColumn fx:id="colEstado" text="Estado" />
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+            </columnResizePolicy>
+        </TableView>
+    </center>
+
+    <right>
+        <VBox prefWidth="180" spacing="10">
+            <BorderPane.margin>
+                <Insets top="12" />
+            </BorderPane.margin>
+            <VBox spacing="8" styleClass="tarjeta">
+                <Label fx:id="usuario" text="Usuario:" wrapText="true" />
+                <Label fx:id="saldo" styleClass="saldo" text="Saldo:" />
+            </VBox>
+            <Button maxWidth="Infinity" onAction="#atrapar" styleClass="btn-atrapar" text="Atrapar" />
+            <Button maxWidth="Infinity" onAction="#tienda" styleClass="btn-comprar" text="Ir a tienda" />
+            <Button maxWidth="Infinity" onAction="#vender" styleClass="btn-comprar" text="Vender Pokémon" />
+            <Button maxWidth="Infinity" onAction="#verEntrenadores" styleClass="btn-comprar" text="Entrenadores" />
+            <Region VBox.vgrow="ALWAYS" />
+            <Button maxWidth="Infinity" onAction="#cerrarSesion" styleClass="btn-huir" text="Cerrar sesión" />
+        </VBox>
+    </right>
+</BorderPane>

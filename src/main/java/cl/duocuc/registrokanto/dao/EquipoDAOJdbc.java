@@ -22,7 +22,7 @@ public class EquipoDAOJdbc {
             " VALUES (?,?,?)";
     private static final String SQLACTUALIZAR = "UPDATE equipo SET estado_pokemon = ? WHERE id_entrenador = ? AND npokedex = ?";
     private static final String SQLELIMINAR = "DELETE FROM equipo WHERE id_entrenador = ? AND npokedex = ?";
-
+    private static final String SQLACTUALIZARSALDO = "UPDATE entrenador SET saldo_entrenador= ? WHERE id_entrenador = ? ";
 
     public HashMap<String, String> obtenerEquipo(int id) {
         HashMap<String, String> equipo = new HashMap<>();
@@ -74,6 +74,34 @@ public class EquipoDAOJdbc {
             ps.executeUpdate();
         } catch (SQLException e) {
             throw new PersistenciaException("Error al eliminar pokemon" ,e);
+        }
+    }
+    public void venderPokemon(int entrenador, String pokemon, int saldoNuevo) {
+        try (Connection cn = DbConexion.getConexion();
+             PreparedStatement psEquipo = cn.prepareStatement(SQLACTUALIZAR);
+             PreparedStatement psSaldo = cn.prepareStatement(SQLACTUALIZARSALDO)) {
+
+            cn.setAutoCommit(false);        // no guardes hasta que te avise
+
+            try {
+                psEquipo.setString(1, "AVISTADO");
+                psEquipo.setInt(2, entrenador);
+                psEquipo.setString(3, pokemon);
+                psEquipo.executeUpdate();   // envía el cambio 1
+
+                psSaldo.setInt(1, saldoNuevo);
+                psSaldo.setInt(2, entrenador);
+                psSaldo.executeUpdate();    // envía el cambio 2
+
+                cn.commit();                // los 2 funcionaron: guardar
+
+            } catch (SQLException e) {
+                cn.rollback();              // algo falló: deshacer
+                throw e;                    // avisar hacia afuera
+            }
+
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al vender pokemon", e);
         }
     }
 }

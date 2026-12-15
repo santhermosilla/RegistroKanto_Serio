@@ -52,7 +52,7 @@ public class TiendaController {
     @FXML private Button btnComprar;
 
     // =====================================================================
-    // INICIALIZACIÓN (Pasos 1, 2b y 4c)
+    // INICIALIZACIÓN
     // =====================================================================
 
     @FXML
@@ -67,8 +67,8 @@ public class TiendaController {
 
         // 2. Configurar el ComboBox y los listeners
         configurarComboBox();
-        configurarSeleccionBall();   // listener A (Paso 2b / 4c)
-        configurarCantidad();        // listener B (Paso 4c)
+        configurarSeleccionBall();
+        configurarCantidad();
 
         // 3. Llenar el ComboBox con las balls de la BD
         try {
@@ -98,7 +98,7 @@ public class TiendaController {
         });
     }
 
-    // Listener A (Pasos 2b y 4c): se ejecuta al cambiar la ball elegida
+    // Listener A : se ejecuta al cambiar la ball elegida
     private void configurarSeleccionBall() {
         cmbTipoBall.getSelectionModel().selectedItemProperty().addListener(
                 (observable, ballAnterior, ballNueva) -> {
@@ -108,7 +108,7 @@ public class TiendaController {
         );
     }
 
-    // Listener B (Paso 4c): se ejecuta al escribir o borrar en la cantidad
+    // Listener B : se ejecuta al escribir o borrar en la cantidad
     private void configurarCantidad() {
         txtCantidad.textProperty().addListener(
                 (observable, textoAnterior, textoNuevo) -> actualizarResumen()
@@ -123,7 +123,7 @@ public class TiendaController {
     }
 
     // =====================================================================
-    // IMAGEN DINÁMICA (Paso 2a)
+    // IMAGEN DINÁMICA
     // =====================================================================
 
     private void cargarImagenBall(Ball ball) {
@@ -232,7 +232,7 @@ public class TiendaController {
                     + (CANTIDAD_MINIMA_DESCUENTO + 1) + " unidades)");
         }
         lblTotal.setText("Total: $" + total);
-        lblEstado.setText("");
+        lblEstado.setText("Listo para comprar");
     }
 
     private void limpiarResumen() {

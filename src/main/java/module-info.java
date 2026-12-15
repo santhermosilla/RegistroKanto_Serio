@@ -4,6 +4,7 @@ module cl.duocuc.registrokanto {
     requires mysql.connector.j;
     requires java.sql;
     requires java.desktop;
+    requires jdk.compiler;
 
     opens cl.duocuc.registrokanto.controller to javafx.fxml;
     opens cl.duocuc.registrokanto.app to javafx.fxml;

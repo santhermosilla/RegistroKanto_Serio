@@ -1,55 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="500.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duocuc.registrokanto.controller.TiendaController">
+<BorderPane prefHeight="500.0" prefWidth="700.0" styleClass="captura-root" stylesheets="@../css/vistasBonitas.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duocuc.registrokanto.controller.TiendaController">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16" />
+    </padding>
+
+    <!-- ARRIBA: título, inventario y saldo -->
     <top>
-        <Pane prefHeight="70.0" prefWidth="700.0">
-            <children>
-                <Label layoutX="290.0" layoutY="20.0" style="-fx-font-size: 22; -fx-font-weight: bold;" text="Poke-Tienda" />
-            </children>
-        </Pane>
+        <HBox alignment="CENTER_LEFT" spacing="8">
+            <VBox spacing="4">
+                <Label styleClass="arena-titulo" text="Poke-Tienda" />
+                <Label fx:id="lblInventario" text="Inventario" />
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblSaldo" styleClass="saldo" text="Saldo" />
+        </HBox>
     </top>
-    <left>
-        <Pane prefHeight="430.0" prefWidth="294.0">
-            <children>
-                <ImageView fx:id="imgBall" fitHeight="200.0" fitWidth="200.0" layoutX="47.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" />
-                <Label fx:id="lblInventario" layoutX="30.0" layoutY="250.0" text="Inventario" />
-                <Label fx:id="lblSaldo" layoutX="30.0" layoutY="280.0" text="Saldo" />
-            </children>
-        </Pane>
-    </left>
+
+    <!-- CENTRO: las 3 columnas -->
     <center>
-        <Pane prefHeight="430.0" prefWidth="406.0">
-            <children>
-                <Label layoutX="20.0" layoutY="20.0" text="Tipo de Ball:" />
-                <ComboBox fx:id="cmbTipoBall" layoutX="140.0" layoutY="16.0" prefWidth="180.0" promptText="Selecciona una ball" />
+        <HBox spacing="12">
+            <BorderPane.margin>
+                <Insets top="12" bottom="12" />
+            </BorderPane.margin>
 
-                <Label layoutX="20.0" layoutY="65.0" text="Cantidad:" />
-                <TextField fx:id="txtCantidad" layoutX="140.0" layoutY="61.0" prefWidth="180.0" promptText="Ej: 5" />
+            <!-- Columna 1: Ash o la ball -->
+            <VBox alignment="CENTER" prefWidth="210" styleClass="arena" HBox.hgrow="ALWAYS">
+                <ImageView fx:id="imgBall" fitHeight="250" fitWidth="165" preserveRatio="true">
+                    <image>
+                        <Image url="@../images/ash.png" />
+                    </image>
+                </ImageView>
+            </VBox>
 
-                <Label fx:id="lblPrecioUnitario" layoutX="20.0" layoutY="110.0" text="Precio unitario: -" />
+            <!-- Columna 2: la compra -->
+            <VBox prefWidth="210" spacing="8" styleClass="tarjeta" HBox.hgrow="ALWAYS">
+                <Label styleClass="tarjeta-titulo" text="Tu compra" />
+                <Label text="Tipo de ball" />
+                <ComboBox fx:id="cmbTipoBall" maxWidth="Infinity" promptText="Selecciona una ball" />
+                <Label text="Cantidad" />
+                <TextField fx:id="txtCantidad" promptText="Ej: 5" />
+                <Label fx:id="lblPrecioUnitario" text="Precio unitario: -" />
+            </VBox>
 
-                <VBox layoutX="20.0" layoutY="145.0" spacing="8.0">
-                    <children>
-                        <Label fx:id="lblSubtotal" text="Subtotal: -" />
-                        <Label fx:id="lblDescuento" text="Descuento: -" />
-                        <Label fx:id="lblTotal" style="-fx-font-weight: bold;" text="Total: -" />
-                    </children>
-                </VBox>
-
-                <Button fx:id="btnComprar" layoutX="20.0" layoutY="260.0" onAction="#comprar" prefWidth="100.0" text="Comprar" />
-                <Button layoutX="140.0" layoutY="260.0" onAction="#salir" prefWidth="100.0" text="Salir" />
-
-                <Label fx:id="lblEstado" layoutX="20.0" layoutY="310.0" prefWidth="360.0" text="" wrapText="true" />
-            </children>
-        </Pane>
+            <!-- Columna 3: el resumen -->
+            <VBox prefWidth="210" spacing="10" styleClass="tarjeta" HBox.hgrow="ALWAYS">
+                <Label styleClass="tarjeta-titulo" text="Resumen" />
+                <Label fx:id="lblSubtotal" text="Subtotal: -" />
+                <Label fx:id="lblDescuento" text="Descuento: -" wrapText="true" />
+                <Separator />
+                <Label fx:id="lblTotal" styleClass="total" text="Total: -" />
+            </VBox>
+        </HBox>
     </center>
+
+    <!-- ABAJO: mensaje y botones -->
+    <bottom>
+        <VBox spacing="10">
+            <Label fx:id="lblEstado" maxWidth="Infinity" minHeight="36" styleClass="estado" text="Elige una ball para empezar" wrapText="true" />
+            <HBox spacing="8">
+                <Button fx:id="btnComprar" maxWidth="Infinity" onAction="#comprar" styleClass="btn-atrapar" text="Comprar" HBox.hgrow="ALWAYS" />
+                <Button onAction="#salir" styleClass="btn-huir" text="Volver" />
+            </HBox>
+        </VBox>
+    </bottom>
 </BorderPane>

@@ -11,7 +11,7 @@
 <?import javafx.scene.shape.Ellipse?>
 
 <BorderPane prefHeight="500.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duocuc.registrokanto.controller.CapturaController"
-            stylesheets="@../css/captura.css" styleClass="captura-root">
+            stylesheets="@../css/vistasBonitas.css" styleClass="captura-root">
    <padding>
       <Insets top="16.0" right="16.0" bottom="16.0" left="16.0" />
    </padding>

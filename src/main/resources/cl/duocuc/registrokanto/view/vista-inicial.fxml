@@ -1,53 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26"
-            xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duocuc.registrokanto.controller.InicialController">
-
-   <top>
-      <HBox prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
-         <children>
-            <Label alignment="CENTER" contentDisplay="TOP" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="100.0" prefWidth="606.0" text="Registro Kanto" />
-         </children>
-      </HBox>
-   </top>
-   <center>
-      <GridPane BorderPane.alignment="CENTER">
-        <columnConstraints>
-          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-        </columnConstraints>
-        <rowConstraints>
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-        </rowConstraints>
-         <children>
-            <Label alignment="CENTER" prefHeight="17.0" prefWidth="168.0" text="Usuario:" textAlignment="CENTER" />
-            <TextField fx:id="txtUsuario" prefHeight="25.0" prefWidth="349.0" promptText="Ash ketchum" GridPane.columnIndex="1" GridPane.hgrow="SOMETIMES" />
-            <Button mnemonicParsing="false" onAction="#iniciarSesion" text="Iniciar Sesion" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="1">
-               <children>
-                  <Button layoutX="60.0" layoutY="63.0" mnemonicParsing="false" onAction="#registrarse" prefHeight="25.0" prefWidth="90.0" text="Registrarse" />
-                  <Label layoutX="41.0" layoutY="21.0" prefHeight="17.0" prefWidth="166.0" text="No tienes cuenta? Registrate" />
-               </children>
-            </Pane>
-         </children>
-      </GridPane>
-   </center>
-   <opaqueInsets>
-      <Insets top="1.0" />
-   </opaqueInsets>
-    <bottom>
-        <Label fx:id="lblEstado" prefHeight="30.0" prefWidth="600.0" BorderPane.alignment="CENTER" />
-    </bottom>
+<BorderPane prefHeight="500.0" prefWidth="700.0" styleClass="captura-root" stylesheets="@../css/vistasBonitas.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duocuc.registrokanto.controller.InicialController">
+    <center>
+        <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="340" prefWidth="340" spacing="12" styleClass="tarjeta, tarjeta-login">
+            <Label styleClass="titulo-grande" text="Registro Kanto" />
+            <Label text="Ingresa con tu nombre de entrenador" />
+            <TextField fx:id="txtUsuario" onAction="#iniciarSesion" promptText="Ash Ketchum" />
+            <Button maxWidth="Infinity" onAction="#iniciarSesion" styleClass="btn-atrapar" text="Iniciar sesión" />
+            <Label fx:id="lblEstado" styleClass="mensaje" wrapText="true" />
+            <Separator />
+            <Label text="¿No tienes cuenta?" />
+            <Button maxWidth="Infinity" onAction="#registrarse" styleClass="btn-comprar" text="Registrarse" />
+        </VBox>
+    </center>
 </BorderPane>

@@ -1,0 +1,184 @@
+/* ===== Fondo general ===== */
+.captura-root {
+    -fx-background-color: #EEF3F1;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+}
+
+/* ===== Arena (donde aparece el Pokémon) ===== */
+.arena {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #D3E3DD;
+    -fx-border-radius: 12;
+    -fx-padding: 16;
+}
+
+.arena-titulo {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #085041;
+}
+
+.plataforma {
+    -fx-fill: #CDEFE2;
+}
+
+/* ===== Tarjetas del panel derecho ===== */
+.tarjeta {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #D3E3DD;
+    -fx-border-radius: 10;
+    -fx-padding: 10 12 10 12;
+}
+
+.tarjeta-titulo {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #5F7A72;
+}
+
+/* ===== Botones (regla general) ===== */
+.button {
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+/* ===== Botón principal: Atrapar ===== */
+.btn-atrapar {
+    -fx-background-color: #E24B4A;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16 8 16;
+}
+
+.btn-atrapar:hover {
+    -fx-background-color: #C93F3E;
+}
+
+.btn-atrapar:pressed {
+    -fx-background-color: #A32D2D;
+}
+
+/* ===== Botón secundario: Huir ===== */
+.btn-huir {
+    -fx-background-color: white;
+    -fx-border-color: #B4B2A9;
+    -fx-border-radius: 8;
+    -fx-text-fill: #444441;
+    -fx-padding: 8 14 8 14;
+}
+
+.btn-huir:hover {
+    -fx-background-color: #F1EFE8;
+}
+
+/* ===== Botones de compra rápida ===== */
+.btn-comprar {
+    -fx-background-color: #E1F5EE;
+    -fx-border-color: #9FE1CB;
+    -fx-border-radius: 8;
+    -fx-text-fill: #085041;
+}
+
+.btn-comprar:hover {
+    -fx-background-color: #CDEFE2;
+}
+/* ===== Barra de mensajes ===== */
+.estado {
+    -fx-background-color: #FAEEDA;
+    -fx-background-radius: 8;
+    -fx-border-color: #EF9F27;
+    -fx-border-radius: 8;
+    -fx-text-fill: #633806;
+    -fx-padding: 8 12 8 12;
+}
+
+/* ===== Detalles por fx:id ===== */
+#lblInfo {
+    -fx-font-size: 14px;
+    -fx-text-fill: #2C2C2A;
+}
+
+/* ===== CheckBoxes ===== */
+.check-box {
+    -fx-cursor: hand;
+}
+#chkSuper {
+    -fx-text-fill: #185FA5;
+}
+#chkPoke {
+    -fx-text-fill: #A32D2D;
+}
+/* ===== Tablas ===== */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #D3E3DD;
+}
+
+/* Encabezado */
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #E1F5EE;
+}
+.table-view .column-header .label {
+    -fx-text-fill: #085041;
+    -fx-font-weight: bold;
+}
+
+/* Fila seleccionada */
+.table-row-cell:selected {
+    -fx-background-color: #9FE1CB;
+}
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: #085041;
+}
+/* ===== Saldo ===== */
+.saldo {
+    -fx-background-color: #085041;
+    -fx-background-radius: 20;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 16 6 16;
+}
+/* ===== Botón peligroso: Eliminar ===== */
+.btn-peligro {
+    -fx-background-color: white;
+    -fx-border-color: #E24B4A;
+    -fx-border-radius: 8;
+    -fx-text-fill: #A32D2D;
+    -fx-padding: 8 14 8 14;
+}
+
+.btn-peligro:hover {
+    -fx-background-color: #FCEBEB;
+}
+/* ===== Estado CAPTURADO en la tabla ===== */
+.table-cell.capturado {
+    -fx-text-fill: #0F6E56;
+    -fx-font-weight: bold;
+}
+/* ===== Total de la compra ===== */
+.total {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #085041;
+}
+/* ===== Inicio y Registro ===== */
+.tarjeta-login {
+    -fx-padding: 28;
+}
+.titulo-grande {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #085041;
+}
+.mensaje {
+    -fx-font-weight: bold;
+    -fx-text-fill: #633806;
+}
+
+
