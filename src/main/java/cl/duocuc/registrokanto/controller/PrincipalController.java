@@ -61,28 +61,30 @@ public class PrincipalController {
             }
             return new SimpleStringProperty(rareza);
         });
-        colEstado.setCellValueFactory(CellData ->{
-            colEstado.setCellFactory(col -> new TableCell<Pokemon, String>() {
-                @Override
-                protected void updateItem(String estado, boolean empty) {
-                    super.updateItem(estado, empty);
-                    getStyleClass().remove("capturado");     // 1. limpio el color anterior
-
-                    if (empty || estado == null) {           // 2. celda vacía: sin texto
-                        setText(null);
-                        return;
-                    }
-                    setText(estado);                         // 3. escribo el estado
-                    if ("CAPTURADO".equals(estado)) {        // 4. ¿es mío? lo pinto
-                        getStyleClass().add("capturado");
-                    }
-                }
-            });
-            String estado =Sesion.getEquipo().get(CellData.getValue().getNPokedex());
-            if(estado==null){
-                estado="SIN VER";
+        // QUÉ dato va en la celda
+        colEstado.setCellValueFactory(CellData -> {
+            String estado = Sesion.getEquipo().get(CellData.getValue().getNPokedex());
+            if (estado == null) {
+                estado = "SIN VER";
             }
             return new SimpleStringProperty(estado);
+        });
+
+// CÓMO se ve la celda
+        colEstado.setCellFactory(col -> new TableCell<Pokemon, String>() {
+            @Override
+            protected void updateItem(String estado, boolean empty) {
+                super.updateItem(estado, empty);
+                getStyleClass().remove("capturado");
+                if (empty || estado == null) {
+                    setText(null);
+                    return;
+                }
+                setText(estado);
+                if ("CAPTURADO".equals(estado)) {
+                    getStyleClass().add("capturado");
+                }
+            }
         });
         tblPokemon.setItems(FXCollections.observableArrayList(pokemonDAO.obtenerPokemon()));
     }

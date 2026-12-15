@@ -95,6 +95,14 @@ public class CapturaController {
 
     @FXML
     public void huir(){
+        if (capturando) {
+            lblEstado.setText("¡Espera, la ball va en camino!");
+            return;
+        }
+        if (pokemonActual == null) {
+            volverPrincipal();
+            return;
+        }
         try {
             String nPokedex = pokemonActual.getNPokedex();
             if (equipo.containsKey(nPokedex)){
