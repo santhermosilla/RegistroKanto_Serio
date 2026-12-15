@@ -6,24 +6,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-/**
- * Decide que Pokemon aparece. Funciona como tirar DOS DADOS:
- *
- * DADO 1 - la rareza: se tira un numero entre 0 y la suma de las bases.
- *      0 a 55    -> sale un comun        (BASE_COMUN = 60)
- *      55 a 90  -> sale un raro         (BASE_RARO = 40)
- *      90 a 100 -> sale un legendario   (BASE_LEGENDARIO = 10)
- *
- * DADO 2 - el Pokemon: dentro de la rareza que salio, cada Pokemon tiene un "puntaje"
- *      (lo que devuelve calcularProbabilidadAparicion()). Un Pokemon con mas puntaje
- *      ocupa mas espacio en el dado. Se tira un numero entre 0 y la suma de todos los
- *      puntajes y se le van restando los puntajes de a uno: el Pokemon con el que el
- *      numero se acaba (queda menor que 0) es el elegido.
- *
- *      Ejemplo con los legendarios, que tienen puntajes 10, 10, 10, 10 y 5 (suman 45):
- *      sale 23.7 -> 23.7 - 10 (Articuno) = 13.7 -> 13.7 - 10 (Zapdos) = 3.7
- *                -> 3.7 - 10 (Moltres) = -6.3 -> el elegido es Moltres.
- */
 public class GeneradorAparicion {
 
     private final List<Pokemon> comunes = new ArrayList<>();
@@ -47,16 +29,15 @@ public class GeneradorAparicion {
         }
     }
 
-    /** Devuelve un Pokemon al azar respetando los porcentajes. */
+    // Devuelve un Pokemon al azar respetando los porcentajes.
     public Pokemon generar() {
         List<Pokemon> grupo;
         do {
             grupo = elegirRareza();
-        } while (grupo.isEmpty()); // si esa rareza no tiene Pokemon (lista filtrada), se vuelve a tirar
+        } while (grupo.isEmpty()); // si esa rareza no tiene Pokemon, se vuelve a tirar
         return elegirPokemon(grupo);
     }
 
-    // DADO 1
     private List<Pokemon> elegirRareza() {
         double total = PorcentajeAparicion.BASE_COMUN + PorcentajeAparicion.BASE_RARO
                 + PorcentajeAparicion.BASE_LEGENDARIO;
@@ -71,7 +52,6 @@ public class GeneradorAparicion {
         return legendarios;
     }
 
-    // DADO 2
     private Pokemon elegirPokemon(List<Pokemon> grupo) {
         double tirada = random.nextDouble() * sumaPuntajes(grupo);
         for (Pokemon p : grupo) {
@@ -80,11 +60,10 @@ public class GeneradorAparicion {
                 return p;
             }
         }
-        return grupo.get(grupo.size() - 1); // solo por redondeo de decimales
+        return grupo.getLast(); // se redondea por decimales, solo en caso de error.
     }
 
-    // Pokemon no implementa PorcentajeAparicion (lo hacen PokemonComun, PokemonRaro y PokemonLegendario),
-    // por eso hay que convertirlo antes de pedirle su puntaje.
+    // Se consigue el puntaje del pokemon, de forma que lo consiga en base a la subclase, pues la clase abstracta no posee el método.
     private double puntaje(Pokemon p) {
         return ((PorcentajeAparicion) p).calcularProbabilidadAparicion();
     }

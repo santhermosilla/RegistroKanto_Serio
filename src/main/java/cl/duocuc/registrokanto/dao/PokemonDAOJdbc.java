@@ -15,6 +15,8 @@ import java.util.List;
 
 public class PokemonDAOJdbc {
 
+    //Sentencia para recuperar los pokemon de la base de datos, se utiliza LEFT JOIN para que al ejecutar la sentencia, se recuperen los datos incluso
+    //cuando el ON no se cumpla o haya retorno de un null.
     private static final String SQLLISTARPOKEMON = "SELECT p.npokedex, p.nombre_pokemon, p.tipo_pokemon, c.hora_actividad, c.ruta_aparicion," +
             "r.zona_especial, r.amistoso, l.nivel_legendario, l.origen_legendario " +
             "FROM pokemon p LEFT JOIN comun c ON p.npokedex = c.npokedex " +

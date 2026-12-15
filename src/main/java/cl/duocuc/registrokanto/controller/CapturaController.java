@@ -227,7 +227,7 @@ public class CapturaController {
                     Alert atrapado = new Alert(Alert.AlertType.INFORMATION);
                     atrapado.setTitle("Atrapaste a " + pokemonActual.getNombre());
                     atrapado.setHeaderText(null);
-                    atrapado.setContentText("Felicidades!, has atrapado a tu pokemon número " + entrenadorActual.getCantAtrapados() );
+                    atrapado.setContentText("Felicidades!, Se añadirá a tu equipo." );
                     atrapado.setOnHidden(ev -> volverPrincipal());
                     atrapado.show();
                 } catch (PersistenciaException e){

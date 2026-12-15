@@ -49,56 +49,6 @@ public class EntrenadorDAOJdbc {
     private static final String SQLELIMINAR = "DELETE FROM entrenador WHERE id_entrenador = ?";
 
 
- /*   public List<Entrenador> obtenerEntrenadores(){
-        List<Entrenador> entrenadores = new ArrayList<>();
-        try (Connection cn = DbConexion.getConexion();
-             PreparedStatement ps = cn.prepareStatement(SQLLISTAR);
-             ResultSet rs = ps.executeQuery()){
-            if (!rs.next()) {
-                return null; // no existe ese entrenador
-            }
-             while (rs.next()){
-                 int id = rs.getInt("id_entrenador");
-                 String nombre = rs.getString("nombre_entrenador");
-                 int cantPoke = rs.getInt("cant_pokeballs");
-                 int cantSuper = rs.getInt("cant_superballs");
-                 int saldo = rs.getInt("saldo_entrenador");
-                 int cantAtrapados = rs.getInt("cant_atrapados");
-
-                 //Atributos para filtrar
-                 Integer medallas = rs.getObject("nro_medallas", Integer.class);
-                 String pueblo = rs.getString("pueblo_gimnasio");
-                 Integer puesto = rs.getObject("puesto_liga", Integer.class);
-
-                 if (medallas != null){
-                     entrenadores.add(
-                             new EntrenadorErrante(
-                             id, nombre, cantAtrapados, cantPoke, cantSuper, saldo,
-                             rs.getBoolean("botas_activas"), medallas
-                     ));
-                 } else if (pueblo != null) {
-                     entrenadores.add(
-                             new EntrenadorGimnasio(
-                                     id, nombre, cantAtrapados, cantPoke, cantSuper, saldo,
-                                     pueblo, rs.getString("tipo_gimnasio")
-                             )
-                     );
-                 } else if (puesto != null) {
-                    entrenadores.add(
-                            new EntrenadorLiga(
-                                    id, nombre, cantAtrapados, cantPoke, cantSuper, saldo,
-                                    rs.getBoolean("campeon_liga"),puesto
-                            )
-                    );
-                 }
-
-             }
-            return entrenadores;
-        } catch (SQLException e){
-            throw new PersistenciaException("Error al cargar entrenadores", e);
-        }
-    }
-    */
  public List<Entrenador> obtenerEntrenadores() {
      List<Entrenador> entrenadores = new ArrayList<>();
      try (Connection cn = DbConexion.getConexion();
@@ -113,7 +63,7 @@ public class EntrenadorDAOJdbc {
              int saldo = rs.getInt("saldo_entrenador");
              int cantAtrapados = rs.getInt("cant_atrapados");
 
-             // Atributos para filtrar
+             // Atributos para filtrar, si uno es nulo, se pasa al siguiente para instanciarlos en la clase que corresponde.
              Integer medallas = rs.getObject("nro_medallas", Integer.class);
              String pueblo = rs.getString("pueblo_gimnasio");
              Integer puesto = rs.getObject("puesto_liga", Integer.class);
@@ -141,60 +91,6 @@ public class EntrenadorDAOJdbc {
      }
  }
 
- /*
-    public void insertarEntrenador(Entrenador en){
-        try (Connection cn = DbConexion.getConexion();
-            PreparedStatement ps = cn.prepareStatement(SQLINSERTARGENERAL)){
-            cn.setAutoCommit(false);
-            ps.setString(1, en.getNombre());
-            ps.setInt(2, en.getCantPokeBalls());
-            ps.setInt(3, en.getCantSuperBalls());
-            ps.setInt(4, en.getSaldoEntrenador());
-            ps.setInt(5, en.getCantAtrapados());
-            ps.executeUpdate();
-            if (en.getClass() == EntrenadorErrante.class){
-                try(PreparedStatement pser = cn.prepareStatement(SQLINSERTARERRANTE)){
-                    pser.setInt(1, en.getId());
-                    pser.setInt(2, ((EntrenadorErrante) en).getCantidadMedallas());
-                    pser.setBoolean(3, ((EntrenadorErrante) en).isBotasActivas());
-                    pser.executeUpdate();
-                    cn.commit();
-                } catch (SQLException e){
-                    cn.rollback();
-                    throw new RuntimeException(e);
-                }
-            } else if (en.getClass() == EntrenadorGimnasio.class) {
-                try(PreparedStatement psgi = cn.prepareStatement(SQLINSERTARGIMNASIO)){
-                    psgi.setInt(1, en.getId());
-                    psgi.setString(2, ((EntrenadorGimnasio) en).getPueblo());
-                    psgi.setString(3, ((EntrenadorGimnasio) en).getTipoUsado());
-                    psgi.executeUpdate();
-                    cn.commit();
-                } catch (SQLException e){
-                    cn.rollback();
-                    throw new RuntimeException(e);
-                }
-            } else if (en.getClass() == EntrenadorLiga.class) {
-                try(PreparedStatement psli = cn.prepareStatement(SQLINSERTARLIGA)){
-                    psli.setInt(1, en.getId());
-                    psli.setInt(2, ((EntrenadorLiga) en).getPuesto());
-                    psli.setBoolean(3, ((EntrenadorLiga) en).isCampeon());
-                    psli.executeUpdate();
-                    cn.commit();
-                } catch (SQLException e){
-                    cn.rollback();
-                    throw new RuntimeException(e);
-                }
-            } else {
-                cn.rollback();
-                throw new RuntimeException();
-            }
-            cn.commit();
-        } catch (SQLException | RuntimeException e){
-            throw new PersistenciaException("Error al ingresar entrenador", e);
-        }
-    }
-    */
  public void insertarEntrenador(Entrenador en) {
      try (Connection cn = DbConexion.getConexion();
           PreparedStatement ps = cn.prepareStatement(SQLINSERTARGENERAL, Statement.RETURN_GENERATED_KEYS)) {
@@ -260,6 +156,8 @@ public class EntrenadorDAOJdbc {
             ps.setInt(5, en.getCantAtrapados());
             ps.setInt(6, en.getId());
             ps.executeUpdate();
+            //A partir de la clase se busca el entrenador que corresponda y se actualiza a traves de la sentencia SQL correspondiente al tipo de entrenador.
+            //Se desactiva el auto confirmar en caso de que haya un error al crear la subclase, no quede un entrenador en la base de datos sin el resto de datos que le corresponden.
             if (en.getClass() == EntrenadorErrante.class){
                 try (PreparedStatement pser = cn.prepareStatement(SQLACTUALIZARERRANTE)){
                     pser.setInt(1, ((EntrenadorErrante) en).getCantidadMedallas());

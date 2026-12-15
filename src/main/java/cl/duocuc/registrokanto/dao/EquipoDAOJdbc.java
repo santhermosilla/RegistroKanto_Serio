@@ -80,24 +80,25 @@ public class EquipoDAOJdbc {
         try (Connection cn = DbConexion.getConexion();
              PreparedStatement psEquipo = cn.prepareStatement(SQLACTUALIZAR);
              PreparedStatement psSaldo = cn.prepareStatement(SQLACTUALIZARSALDO)) {
-
-            cn.setAutoCommit(false);        // no guardes hasta que te avise
-
+            //La auto confirmación se desactiva en caso de que haya un error al actualizar el saldo, no haya cambios en el estado del pokemon en el equipo.
+            cn.setAutoCommit(false);
             try {
-                psEquipo.setString(1, "AVISTADO");
+                //Primero se actualiza el pokemon en el equipo del entrenador, cuando se ejecuta la venta, pasa a estar registrado.
+                psEquipo.setString(1, "REGISTRADO");
                 psEquipo.setInt(2, entrenador);
                 psEquipo.setString(3, pokemon);
-                psEquipo.executeUpdate();   // envía el cambio 1
-
+                psEquipo.executeUpdate();
+                //Ahora se actualiza el saldo del entrenador.
                 psSaldo.setInt(1, saldoNuevo);
                 psSaldo.setInt(2, entrenador);
-                psSaldo.executeUpdate();    // envía el cambio 2
-
-                cn.commit();                // los 2 funcionaron: guardar
+                psSaldo.executeUpdate();
+                //Se confirma el cambio en la base de datos.
+                cn.commit();
 
             } catch (SQLException e) {
-                cn.rollback();              // algo falló: deshacer
-                throw e;                    // avisar hacia afuera
+                //Ante cualquier fallo, se eliminan las actualizaciones
+                cn.rollback();
+                throw e;
             }
 
         } catch (SQLException e) {

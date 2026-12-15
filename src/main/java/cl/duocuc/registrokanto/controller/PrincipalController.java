@@ -13,6 +13,8 @@ import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 
+import java.util.HashMap;
+
 
 public class PrincipalController {
     private final EquipoDAOJdbc equipoDAO = new EquipoDAOJdbc();
@@ -99,6 +101,18 @@ public class PrincipalController {
     }
     @FXML
     private void atrapar(){
+        int contadorEquipo = 0;
+        HashMap<String,String> equipo =  Sesion.getEquipo();
+        for (String estado : equipo.keySet()) {
+            if (estado.equalsIgnoreCase("CAPTURADO") || estado.equalsIgnoreCase("AVISTADO")) {
+                contadorEquipo += 1;
+            }
+        }
+
+        if (contadorEquipo >= 20){
+            usuario.setText("Debe vender antes de volver a atrapar.");
+            return;
+        }
         AppNavigator.cambiarVista("vista-captura.fxml","Atrapar!");
     }
     @FXML
