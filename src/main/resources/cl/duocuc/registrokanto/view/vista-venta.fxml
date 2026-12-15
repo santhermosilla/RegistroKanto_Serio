@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="500.0" prefWidth="700.0" styleClass="captura-root" stylesheets="@../css/vistasBonitas.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duocuc.registrokanto.controller.VentaController">
+   <padding>
+      <Insets top="16" right="16" bottom="16" left="16" />
+   </padding>
+
+   <!-- ARRIBA: título y saldo -->
+   <top>
+      <VBox spacing="4">
+         <Label styleClass="arena-titulo" text="Vender Pokémon" />
+         <Label fx:id="lblSaldo" styleClass="saldo" text="Saldo" />
+      </VBox>
+   </top>
+
+   <!-- CENTRO: la tabla -->
+   <center>
+      <TableView fx:id="tblMisPokemon">
+         <BorderPane.margin>
+            <Insets top="12" bottom="12" />
+         </BorderPane.margin>
+         <placeholder>
+            <Label text="No tienes Pokémon para vender" />
+         </placeholder>
+         <columns>
+            <TableColumn fx:id="colPokedex" text="N-Pokedex" />
+            <TableColumn fx:id="colNombre" text="Nombre" />
+            <TableColumn fx:id="colRareza" text="Rareza" />
+            <TableColumn fx:id="colPrecio" text="Precio" />
+         </columns>
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
+      </TableView>
+   </center>
+
+   <!-- ABAJO: mensaje y botones -->
+   <bottom>
+      <VBox spacing="10">
+         <Label fx:id="lblEstado" maxWidth="Infinity" styleClass="estado" text="Elige un Pokémon para vender" wrapText="true" />
+         <HBox spacing="8">
+            <Button maxWidth="Infinity" onAction="#vender" styleClass="btn-atrapar" text="Vender" HBox.hgrow="ALWAYS" />
+            <Button onAction="#salirPrincipal" styleClass="btn-huir" text="Volver" />
+         </HBox>
+      </VBox>
+   </bottom>
+</BorderPane>
