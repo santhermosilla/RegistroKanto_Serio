@@ -2,14 +2,14 @@ package cl.duocuc.registrokanto.model;
 
 import java.util.HashMap;
 
-public class Entrenador {
-    private int id;
-    private String nombre;
-    private int cantAtrapados;
-    private HashMap<String, String> equipo;
-    private int cantPokeBalls;
-    private int cantSuperBalls;
-    private int saldoEntrenador;
+public abstract class Entrenador {
+    protected int id;
+    protected String nombre;
+    protected int cantAtrapados;
+    protected HashMap<String, String> equipo;
+    protected int cantPokeBalls;
+    protected int cantSuperBalls;
+    protected int saldoEntrenador;
 
     public Entrenador() {
     }
